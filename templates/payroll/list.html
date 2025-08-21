@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block title %}Payroll Management - HRMS{% endblock %}
+
+{% block page_title %}Payroll Management{% endblock %}
+
+{% block content %}
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-money-bill-wave"></i> Payroll Records
+                    </h5>
+                    <div>
+                        <a href="{% url 'payroll:process' %}" class="btn btn-primary">
+                            <i class="fas fa-cogs"></i> Process Payroll
+                        </a>
+                        <a href="{% url 'payroll:salary_slips' %}" class="btn btn-outline-info">
+                            <i class="fas fa-file-pdf"></i> Salary Slips
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label">Payroll Period</label>
+                        <select class="form-select" name="period">
+                            <option value="">All Periods</option>
+                            {% for period in payroll_periods %}
+                            <option value="{{ period.id }}" {% if period_filter == period.id|stringformat:"s" %}selected{% endif %}>
+                                {{ period.start_date|date:"M Y" }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">Employee</label>
+                        <select class="form-select" name="employee">
+                            <option value="">All Employees</option>
+                            {% for employee in employees %}
+                            <option value="{{ employee.id }}" {% if employee_filter == employee.id|stringformat:"s" %}selected{% endif %}>
+                                {{ employee.user.get_full_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                            <a href="{% url 'payroll:list' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payroll Records List -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list"></i> Payroll Records
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if payroll_records %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Period</th>
+                        <th>Basic Salary</th>
+                        <th>Gross Salary</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in payroll_records %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ record.employee.user.get_full_name }}</strong>
+                                    <br><small class="text-muted">{{ record.employee.employee_id }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            {{ record.payroll_period.start_date|date:"M Y" }}
+                            <br><small class="text-muted">{{ record.payroll_period.start_date|date:"M d" }} - {{ record.payroll_period.end_date|date:"M d" }}</small>
+                        </td>
+                        <td>
+                            <strong>₹{{ record.basic_salary|floatformat:0 }}</strong>
+                        </td>
+                        <td>
+                            <strong>₹{{ record.gross_salary|floatformat:0 }}</strong>
+                        </td>
+                        <td>
+                            <span class="text-danger">₹{{ record.total_deductions|floatformat:0 }}</span>
+                        </td>
+                        <td>
+                            <strong class="text-success">₹{{ record.net_salary|floatformat:0 }}</strong>
+                        </td>
+                        <td>
+                            {% if record.status == 'calculated' %}
+                                <span class="badge bg-info">Calculated</span>
+                            {% elif record.status == 'approved' %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif record.status == 'paid' %}
+                                <span class="badge bg-primary">Paid</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ record.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewPayrollDetails({{ record.id }})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                {% if record.salary_slip and record.salary_slip.id %}
+                                <a href="{% url 'payroll:download_salary_slip' record.salary_slip.id %}" class="btn btn-sm btn-outline-info">
+                                    <i class="fas fa-download"></i>
+                                </a>
+                                {% else %}
+                                <button class="btn btn-sm btn-outline-secondary" disabled title="Salary slip not generated">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Payroll records pagination">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-money-bill-wave fa-3x text-muted mb-3"></i>
+            <h5>No Payroll Records Found</h5>
+            <p class="text-muted">
+                {% if period_filter or employee_filter %}
+                    No payroll records match your current filters.
+                {% else %}
+                    No payroll records have been processed yet.
+                {% endif %}
+            </p>
+            <a href="{% url 'payroll:process' %}" class="btn btn-primary">
+                <i class="fas fa-cogs"></i> Process Payroll
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Payroll Details Modal -->
+<div class="modal fade" id="payrollDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calculator"></i> Payroll Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="payrollDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function viewPayrollDetails(recordId) {
+    // Show loading state
+    document.getElementById('payrollDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading payroll details...</p>
+        </div>
+    `;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('payrollDetailsModal')).show();
+    
+    // Fetch payroll details (mock implementation)
+    setTimeout(() => {
+        document.getElementById('payrollDetailsContent').innerHTML = `
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                Payroll details would be loaded here. This is a demo implementation.
+            </div>
+        `;
+    }, 1000);
+}
+</script>
+{% endblock %}

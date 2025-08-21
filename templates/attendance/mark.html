@@ -1,0 +1,458 @@
+{% extends 'base.html' %}
+
+{% block title %}Mark Attendance - HRMS{% endblock %}
+
+{% block page_title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- Current Status Card -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock"></i> Today's Attendance - {{ today|date:"F d, Y" }}
+                </h5>
+            </div>
+            <div class="card-body">
+                {% if today_attendance %}
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Check In</h6>
+                            {% if today_attendance.check_in_time %}
+                            <strong class="text-success">{{ today_attendance.check_in_time|time:"H:i" }}</strong>
+                            <br><small class="text-muted">{{ today_attendance.check_in_location|truncatechars:30 }}</small>
+                            {% else %}
+                            <span class="text-muted">Not marked</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Check Out</h6>
+                            {% if today_attendance.check_out_time %}
+                            <strong class="text-danger">{{ today_attendance.check_out_time|time:"H:i" }}</strong>
+                            <br><small class="text-muted">{{ today_attendance.check_out_location|truncatechars:30 }}</small>
+                            {% else %}
+                            <span class="text-muted">Not marked</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Work Hours</h6>
+                            {% if today_attendance.total_work_hours %}
+                            <strong class="text-primary">{{ today_attendance.total_work_hours|floatformat:1 }}h</strong>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="border rounded p-3">
+                            <h6>Status</h6>
+                            <span class="badge bg-{% if today_attendance.status == 'present' %}success{% elif today_attendance.status == 'absent' %}danger{% else %}warning{% endif %} p-2">
+                                {{ today_attendance.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Status -->
+                <div class="row mt-3">
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-map-marker-alt"></i> 
+                            <strong>Current Location:</strong> 
+                            <span id="currentLocation">Detecting location...</span>
+                            <button type="button" class="btn btn-sm btn-outline-primary ms-2" onclick="getCurrentLocation()">
+                                <i class="fas fa-sync-alt"></i> Refresh Location
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row mt-4">
+                    <div class="col-12 text-center">
+                        {% if not today_attendance.check_in_time %}
+                        <!-- Check In Button -->
+                        <button type="button" class="btn btn-success btn-lg me-2" onclick="markAttendance('check_in')">
+                            <i class="fas fa-sign-in-alt"></i> Check In
+                        </button>
+                        {% elif not today_attendance.check_out_time %}
+                        <!-- Check Out Button -->
+                        <button type="button" class="btn btn-danger btn-lg me-2" onclick="markAttendance('check_out')">
+                            <i class="fas fa-sign-out-alt"></i> Check Out
+                        </button>
+                        
+                        <!-- Break Buttons -->
+                        {% if not today_attendance.break_start_time %}
+                        <button type="button" class="btn btn-warning btn-lg me-2" onclick="markAttendance('break_start')">
+                            <i class="fas fa-pause"></i> Start Break
+                        </button>
+                        {% elif not today_attendance.break_end_time %}
+                        <button type="button" class="btn btn-info btn-lg me-2" onclick="markAttendance('break_end')">
+                            <i class="fas fa-play"></i> End Break
+                        </button>
+                        {% endif %}
+                        {% else %}
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle"></i> 
+                            Attendance completed for today! You worked {{ today_attendance.total_work_hours|floatformat:1 }} hours.
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% else %}
+                <!-- No attendance marked yet -->
+                <div class="text-center py-4">
+                    <i class="fas fa-clock fa-3x text-muted mb-3"></i>
+                    <h5>Ready to start your day?</h5>
+                    <p class="text-muted">Mark your check-in to begin tracking your work hours.</p>
+                    
+                    <div class="alert alert-info mb-3">
+                        <i class="fas fa-map-marker-alt"></i> 
+                        <strong>Current Location:</strong> 
+                        <span id="currentLocationNew">Detecting location...</span>
+                    </div>
+                    
+                    <button type="button" class="btn btn-success btn-lg" onclick="markAttendance('check_in')">
+                        <i class="fas fa-sign-in-alt"></i> Check In Now
+                    </button>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Break Information -->
+        {% if today_attendance and today_attendance.break_start_time %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-coffee"></i> Break Information</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <strong>Break Start:</strong> {{ today_attendance.break_start_time|time:"H:i" }}
+                    </div>
+                    {% if today_attendance.break_end_time %}
+                    <div class="col-md-4">
+                        <strong>Break End:</strong> {{ today_attendance.break_end_time|time:"H:i" }}
+                    </div>
+                    <div class="col-md-4">
+                        <strong>Break Duration:</strong> {{ today_attendance.total_break_minutes }} minutes
+                    </div>
+                    {% else %}
+                    <div class="col-md-8">
+                        <span class="text-warning"><i class="fas fa-clock"></i> Break is currently active</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Location Details -->
+        {% if today_attendance %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-map-marker-alt"></i> Location Details</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% if today_attendance.check_in_location %}
+                    <div class="col-md-6">
+                        <strong>Check-in Location:</strong>
+                        <br><small class="text-muted">{{ today_attendance.check_in_location }}</small>
+                        {% if today_attendance.check_in_ip %}
+                        <br><small class="text-muted">IP: {{ today_attendance.check_in_ip }}</small>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    {% if today_attendance.check_out_location %}
+                    <div class="col-md-6">
+                        <strong>Check-out Location:</strong>
+                        <br><small class="text-muted">{{ today_attendance.check_out_location }}</small>
+                        {% if today_attendance.check_out_ip %}
+                        <br><small class="text-muted">IP: {{ today_attendance.check_out_ip }}</small>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Recent Attendance -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-history"></i> Recent Attendance</h6>
+            </div>
+            <div class="card-body">
+                {% if recent_attendance %}
+                <div class="list-group list-group-flush">
+                    {% for record in recent_attendance %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <div>
+                            <strong>{{ record.date|date:"M d" }}</strong>
+                            <br><small class="text-muted">{{ record.date|date:"l" }}</small>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-{% if record.status == 'present' %}success{% elif record.status == 'absent' %}danger{% else %}warning{% endif %}">
+                                {{ record.get_status_display }}
+                            </span>
+                            {% if record.total_work_hours %}
+                            <br><small class="text-muted">{{ record.total_work_hours|floatformat:1 }}h</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-muted">No recent attendance records.</p>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-link"></i> Quick Links</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'attendance:list' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-list"></i> View All Attendance
+                    </a>
+                    <a href="{% url 'attendance:regularize' %}" class="btn btn-outline-warning btn-sm">
+                        <i class="fas fa-edit"></i> Regularize Attendance
+                    </a>
+                    <a href="{% url 'attendance:overtime_request' %}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-plus-circle"></i> Request Overtime
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Permission Info -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-info-circle"></i> Location Info</h6>
+            </div>
+            <div class="card-body">
+                <small class="text-muted">
+                    <i class="fas fa-shield-alt"></i> Your location is captured for attendance verification. 
+                    Please allow location access when prompted for accurate tracking.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Current Time Display -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card bg-light">
+            <div class="card-body text-center">
+                <h4 id="currentTime" class="mb-0"></h4>
+                <small class="text-muted">Current Time</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hidden Form for Attendance Submission -->
+<form id="attendanceForm" method="post" style="display: none;">
+    {% csrf_token %}
+    <input type="hidden" name="action" id="actionInput">
+    <input type="hidden" name="latitude" id="latitudeInput">
+    <input type="hidden" name="longitude" id="longitudeInput">
+    <input type="hidden" name="address" id="addressInput">
+</form>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2 mb-0">Getting your location...</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentPosition = null;
+
+// Update current time every second
+function updateTime() {
+    const now = new Date();
+    const timeString = now.toLocaleTimeString('en-US', { 
+        hour12: false,
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+    });
+    document.getElementById('currentTime').textContent = timeString;
+}
+
+// Get current location
+function getCurrentLocation() {
+    if (navigator.geolocation) {
+        const options = {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 300000 // 5 minutes
+        };
+        
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                currentPosition = position;
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                
+                // Reverse geocoding to get address
+                reverseGeocode(lat, lng);
+            },
+            function(error) {
+                console.error('Geolocation error:', error);
+                let errorMsg = 'Location unavailable';
+                switch(error.code) {
+                    case error.PERMISSION_DENIED:
+                        errorMsg = 'Location access denied by user';
+                        break;
+                    case error.POSITION_UNAVAILABLE:
+                        errorMsg = 'Location information unavailable';
+                        break;
+                    case error.TIMEOUT:
+                        errorMsg = 'Location request timed out';
+                        break;
+                }
+                updateLocationDisplay(errorMsg);
+            },
+            options
+        );
+    } else {
+        updateLocationDisplay('Geolocation not supported');
+    }
+}
+
+// Reverse geocoding using a free service
+function reverseGeocode(lat, lng) {
+    const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
+    
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            let address = 'Unknown Location';
+            if (data.locality && data.countryName) {
+                address = `${data.locality}, ${data.countryName}`;
+            } else if (data.city && data.countryName) {
+                address = `${data.city}, ${data.countryName}`;
+            } else if (data.countryName) {
+                address = data.countryName;
+            }
+            updateLocationDisplay(address);
+        })
+        .catch(error => {
+            console.error('Geocoding error:', error);
+            updateLocationDisplay(`Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`);
+        });
+}
+
+// Update location display
+function updateLocationDisplay(address) {
+    const elements = ['currentLocation', 'currentLocationNew'];
+    elements.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) {
+            element.textContent = address;
+        }
+    });
+}
+
+// Mark attendance with location
+function markAttendance(action) {
+    if (!currentPosition) {
+        // Show loading modal
+        const loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+        loadingModal.show();
+        
+        // Get location first
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                loadingModal.hide();
+                currentPosition = position;
+                submitAttendance(action);
+            },
+            function(error) {
+                loadingModal.hide();
+                console.error('Location error:', error);
+                // Submit without location if user denies or error occurs
+                if (confirm('Location access failed. Do you want to continue without location data?')) {
+                    submitAttendance(action);
+                }
+            },
+            {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 60000
+            }
+        );
+    } else {
+        submitAttendance(action);
+    }
+}
+
+// Submit attendance form
+function submitAttendance(action) {
+    const form = document.getElementById('attendanceForm');
+    const actionInput = document.getElementById('actionInput');
+    const latInput = document.getElementById('latitudeInput');
+    const lngInput = document.getElementById('longitudeInput');
+    const addressInput = document.getElementById('addressInput');
+    
+    actionInput.value = action;
+    
+    if (currentPosition) {
+        latInput.value = currentPosition.coords.latitude;
+        lngInput.value = currentPosition.coords.longitude;
+        
+        // Get current address from display
+        const currentLocationElement = document.getElementById('currentLocation') || document.getElementById('currentLocationNew');
+        if (currentLocationElement) {
+            addressInput.value = currentLocationElement.textContent;
+        }
+    }
+    
+    form.submit();
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', function() {
+    // Update time immediately and then every second
+    updateTime();
+    setInterval(updateTime, 1000);
+    
+    // Get location on page load
+    getCurrentLocation();
+    
+    // Auto-refresh page every 10 minutes to keep data current
+    setTimeout(function() {
+        location.reload();
+    }, 600000); // 10 minutes
+});
+
+// Refresh location every 5 minutes
+setInterval(getCurrentLocation, 300000); // 5 minutes
+</script>
+{% endblock %}

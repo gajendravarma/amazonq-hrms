@@ -1,0 +1,499 @@
+<!-- Payroll Details Modal -->
+<div class="modal fade" id="payrollDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calculator"></i> Payroll Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="payrollDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="downloadPayslip()">
+                    <i class="fas fa-download"></i> Download Payslip
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Payroll Modal -->
+<div class="modal fade" id="editPayrollModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-edit"></i> Edit Payroll
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" id="editPayrollForm">
+                {% csrf_token %}
+                <div class="modal-body" id="editPayrollContent">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Process Confirmation Modal -->
+<div class="modal fade" id="processConfirmModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-exclamation-triangle"></i> Confirm Payroll Processing
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning">
+                    <i class="fas fa-info-circle"></i>
+                    <strong>Important:</strong> This action will process payroll for selected employees. 
+                    Once processed, changes will require approval to modify.
+                </div>
+                <p id="processConfirmMessage">Are you sure you want to process payroll?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmProcessBtn" onclick="confirmProcess()">
+                    <i class="fas fa-play"></i> Process Payroll
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Progress Modal -->
+<div class="modal fade" id="progressModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-cog fa-spin"></i> Processing Payroll
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="progress mb-3">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                         role="progressbar" style="width: 0%" id="progressBar">
+                    </div>
+                </div>
+                <div id="progressStatus">Initializing...</div>
+                <div class="mt-3">
+                    <small class="text-muted" id="progressDetails"></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedEmployees = [];
+let currentPayrollId = null;
+
+function toggleSelectAll() {
+    const selectAllCheckbox = document.getElementById('selectAll') || document.getElementById('selectAllHeader');
+    const employeeCheckboxes = document.querySelectorAll('.employee-checkbox');
+    
+    employeeCheckboxes.forEach(checkbox => {
+        checkbox.checked = selectAllCheckbox.checked;
+    });
+    
+    updateSelectedEmployees();
+}
+
+function updateSelectedEmployees() {
+    const checkboxes = document.querySelectorAll('.employee-checkbox:checked');
+    selectedEmployees = Array.from(checkboxes).map(cb => cb.value);
+    
+    // Update UI based on selection
+    const bulkActions = document.querySelector('.bulk-actions');
+    if (bulkActions) {
+        bulkActions.style.display = selectedEmployees.length > 0 ? 'block' : 'none';
+    }
+}
+
+// Add event listeners to checkboxes
+document.addEventListener('DOMContentLoaded', function() {
+    const employeeCheckboxes = document.querySelectorAll('.employee-checkbox');
+    employeeCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateSelectedEmployees);
+    });
+});
+
+function viewPayrollDetails(payrollId) {
+    currentPayrollId = payrollId;
+    
+    // Show loading state
+    document.getElementById('payrollDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading payroll details...</p>
+        </div>
+    `;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('payrollDetailsModal')).show();
+    
+    // Fetch payroll details
+    fetch(`/api/payroll/${payrollId}/details/`)
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            document.getElementById('payrollDetailsContent').innerHTML = data.html;
+        } else {
+            document.getElementById('payrollDetailsContent').innerHTML = `
+                <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    Error loading payroll details: ${data.message}
+                </div>
+            `;
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('payrollDetailsContent').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i>
+                Network error occurred while loading payroll details.
+            </div>
+        `;
+    });
+}
+
+function editPayroll(payrollId) {
+    currentPayrollId = payrollId;
+    
+    // Show loading state
+    document.getElementById('editPayrollContent').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading payroll form...</p>
+        </div>
+    `;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('editPayrollModal')).show();
+    
+    // Fetch edit form
+    fetch(`/payroll/edit/${payrollId}/`)
+    .then(response => response.text())
+    .then(html => {
+        document.getElementById('editPayrollContent').innerHTML = html;
+        document.getElementById('editPayrollForm').action = `/payroll/edit/${payrollId}/`;
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('editPayrollContent').innerHTML = `
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i>
+                Error loading edit form.
+            </div>
+        `;
+    });
+}
+
+function processPayroll(payrollId) {
+    currentPayrollId = payrollId;
+    document.getElementById('processConfirmMessage').textContent = 
+        'Are you sure you want to process payroll for this employee?';
+    
+    new bootstrap.Modal(document.getElementById('processConfirmModal')).show();
+}
+
+function processAllPayroll() {
+    if (selectedEmployees.length === 0) {
+        // Process all visible employees
+        const allCheckboxes = document.querySelectorAll('.employee-checkbox');
+        selectedEmployees = Array.from(allCheckboxes).map(cb => cb.value);
+    }
+    
+    if (selectedEmployees.length === 0) {
+        showToast('Warning', 'No employees selected for processing', 'warning');
+        return;
+    }
+    
+    document.getElementById('processConfirmMessage').textContent = 
+        `Are you sure you want to process payroll for ${selectedEmployees.length} employee(s)?`;
+    
+    new bootstrap.Modal(document.getElementById('processConfirmModal')).show();
+}
+
+function confirmProcess() {
+    // Hide confirmation modal
+    bootstrap.Modal.getInstance(document.getElementById('processConfirmModal')).hide();
+    
+    // Show progress modal
+    const progressModal = new bootstrap.Modal(document.getElementById('progressModal'));
+    progressModal.show();
+    
+    // Reset progress
+    document.getElementById('progressBar').style.width = '0%';
+    document.getElementById('progressStatus').textContent = 'Initializing...';
+    document.getElementById('progressDetails').textContent = '';
+    
+    // Prepare data
+    const employeeIds = currentPayrollId ? [currentPayrollId] : selectedEmployees;
+    
+    // Start processing
+    processPayrollBatch(employeeIds, 0, progressModal);
+}
+
+function processPayrollBatch(employeeIds, currentIndex, progressModal) {
+    if (currentIndex >= employeeIds.length) {
+        // Processing complete
+        document.getElementById('progressBar').style.width = '100%';
+        document.getElementById('progressStatus').textContent = 'Processing completed successfully!';
+        document.getElementById('progressDetails').textContent = `Processed ${employeeIds.length} employee(s)`;
+        
+        setTimeout(() => {
+            progressModal.hide();
+            showToast('Success', 'Payroll processing completed successfully', 'success');
+            location.reload();
+        }, 2000);
+        return;
+    }
+    
+    const employeeId = employeeIds[currentIndex];
+    const progress = ((currentIndex + 1) / employeeIds.length) * 100;
+    
+    // Update progress
+    document.getElementById('progressBar').style.width = `${progress}%`;
+    document.getElementById('progressStatus').textContent = `Processing employee ${currentIndex + 1} of ${employeeIds.length}`;
+    document.getElementById('progressDetails').textContent = `Employee ID: ${employeeId}`;
+    
+    // Process individual payroll
+    fetch('/api/payroll/process/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            employee_id: employeeId,
+            month: {{ selected_month }},
+            year: {{ selected_year }}
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Process next employee
+            setTimeout(() => {
+                processPayrollBatch(employeeIds, currentIndex + 1, progressModal);
+            }, 500);
+        } else {
+            throw new Error(data.message || 'Processing failed');
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('progressStatus').textContent = `Error processing employee ${employeeId}`;
+        document.getElementById('progressDetails').textContent = error.message;
+        
+        // Continue with next employee after delay
+        setTimeout(() => {
+            processPayrollBatch(employeeIds, currentIndex + 1, progressModal);
+        }, 1000);
+    });
+}
+
+function generatePayslips() {
+    if (selectedEmployees.length === 0) {
+        showToast('Warning', 'Please select employees to generate payslips', 'warning');
+        return;
+    }
+    
+    showToast('Info', 'Generating payslips...', 'info');
+    
+    // Generate payslips for selected employees
+    fetch('/api/payroll/generate-payslips/', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+        },
+        body: JSON.stringify({
+            employee_ids: selectedEmployees,
+            month: {{ selected_month }},
+            year: {{ selected_year }}
+        })
+    })
+    .then(response => {
+        if (response.ok) {
+            return response.blob();
+        }
+        throw new Error('Failed to generate payslips');
+    })
+    .then(blob => {
+        // Download the generated ZIP file
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.style.display = 'none';
+        a.href = url;
+        a.download = `payslips_${selectedEmployees.length}_employees.zip`;
+        document.body.appendChild(a);
+        a.click();
+        window.URL.revokeObjectURL(url);
+        
+        showToast('Success', 'Payslips generated and downloaded successfully', 'success');
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        showToast('Error', 'Failed to generate payslips', 'error');
+    });
+}
+
+function generatePayslip(payrollId) {
+    showToast('Info', 'Generating payslip...', 'info');
+    
+    // Generate single payslip
+    window.open(`/payroll/payslip/${payrollId}/pdf/`, '_blank');
+}
+
+function exportPayrollData() {
+    const params = new URLSearchParams({
+        month: {{ selected_month }},
+        year: {{ selected_year }},
+        department: '{{ selected_department|default:"" }}',
+        location: '{{ selected_location|default:"" }}',
+        format: 'excel'
+    });
+    
+    showToast('Info', 'Exporting payroll data...', 'info');
+    
+    // Export payroll data
+    window.open(`/payroll/export/?${params.toString()}`, '_blank');
+}
+
+function sendPayslips() {
+    if (selectedEmployees.length === 0) {
+        showToast('Warning', 'Please select employees to send payslips', 'warning');
+        return;
+    }
+    
+    if (confirm(`Send payslips via email to ${selectedEmployees.length} employee(s)?`)) {
+        showToast('Info', 'Sending payslips via email...', 'info');
+        
+        fetch('/api/payroll/send-payslips/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                employee_ids: selectedEmployees,
+                month: {{ selected_month }},
+                year: {{ selected_year }}
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Success', `Payslips sent to ${data.sent_count} employee(s)`, 'success');
+            } else {
+                showToast('Error', data.message || 'Failed to send payslips', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('Error', 'Network error occurred', 'error');
+        });
+    }
+}
+
+function initializePayroll() {
+    if (confirm('Initialize payroll for all active employees for the selected period?')) {
+        showToast('Info', 'Initializing payroll...', 'info');
+        
+        fetch('/api/payroll/initialize/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+            },
+            body: JSON.stringify({
+                month: {{ selected_month }},
+                year: {{ selected_year }},
+                department: '{{ selected_department|default:"" }}',
+                location: '{{ selected_location|default:"" }}'
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Success', `Payroll initialized for ${data.count} employee(s)`, 'success');
+                setTimeout(() => location.reload(), 2000);
+            } else {
+                showToast('Error', data.message || 'Failed to initialize payroll', 'error');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showToast('Error', 'Network error occurred', 'error');
+        });
+    }
+}
+
+function downloadPayslip() {
+    if (currentPayrollId) {
+        window.open(`/payroll/payslip/${currentPayrollId}/pdf/`, '_blank');
+    }
+}
+
+function showToast(title, message, type) {
+    const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+    
+    const toastId = 'toast-' + Date.now();
+    const bgClass = type === 'success' ? 'bg-success' : type === 'error' ? 'bg-danger' : type === 'warning' ? 'bg-warning' : 'bg-info';
+    
+    const toastHtml = `
+        <div id="${toastId}" class="toast ${bgClass} text-white" role="alert">
+            <div class="toast-header ${bgClass} text-white">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'} me-2"></i>
+                <strong class="me-auto">${title}</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                ${message}
+            </div>
+        </div>
+    `;
+    
+    toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+    
+    const toastElement = document.getElementById(toastId);
+    const toast = new bootstrap.Toast(toastElement);
+    toast.show();
+    
+    // Remove toast element after it's hidden
+    toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+    });
+}
+
+function createToastContainer() {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container position-fixed top-0 end-0 p-3';
+    container.style.zIndex = '9999';
+    document.body.appendChild(container);
+    return container;
+}
+</script>

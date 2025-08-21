@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block title %}Location Tracking - HRMS{% endblock %}
+
+{% block page_title %}Employee Location Tracking{% endblock %}
+
+{% block extra_css %}
+<style>
+.location-card {
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.location-card:hover {
+    transform: translateY(-2px);
+}
+
+.location-marker {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.marker-office { background-color: #27ae60; }
+.marker-remote { background-color: #3498db; }
+.marker-unknown { background-color: #95a5a6; }
+
+.distance-badge {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-map-marked-alt"></i> Real-time Employee Locations
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for record in attendance_records %}
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card location-card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="bg-primary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-user text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">{{ record.employee.user.get_full_name }}</h6>
+                                        <small class="text-muted">{{ record.employee.employee_id }}</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-2">
+                                    <strong>Status:</strong>
+                                    <span class="badge bg-{% if record.status == 'present' %}success{% elif record.status == 'absent' %}danger{% else %}warning{% endif %}">
+                                        {{ record.get_status_display }}
+                                    </span>
+                                </div>
+                                
+                                {% if record.check_in_time %}
+                                <div class="mb-2">
+                                    <strong>Check-in:</strong> {{ record.check_in_time|time:"H:i" }}
+                                    <br>
+                                    <span class="location-marker marker-{% if 'office' in record.check_in_location|lower %}office{% elif record.check_in_location %}remote{% else %}unknown{% endif %}"></span>
+                                    <small class="text-muted">{{ record.check_in_location|truncatechars:50 }}</small>
+                                </div>
+                                {% endif %}
+                                
+                                {% if record.check_out_time %}
+                                <div class="mb-2">
+                                    <strong>Check-out:</strong> {{ record.check_out_time|time:"H:i" }}
+                                    <br>
+                                    <span class="location-marker marker-{% if 'office' in record.check_out_location|lower %}office{% elif record.check_out_location %}remote{% else %}unknown{% endif %}"></span>
+                                    <small class="text-muted">{{ record.check_out_location|truncatechars:50 }}</small>
+                                </div>
+                                {% endif %}
+                                
+                                {% if record.total_work_hours %}
+                                <div class="text-center mt-2">
+                                    <span class="badge bg-primary">{{ record.total_work_hours|floatformat:1 }}h worked</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <div class="col-12">
+                        <div class="text-center py-4">
+                            <i class="fas fa-map-marker-alt fa-3x text-muted mb-3"></i>
+                            <h5>No attendance records found</h5>
+                            <p class="text-muted">No employees have marked attendance today.</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Location Summary -->
+<div class="row">
+    <div class="col-md-4">
+        <div class="card location-card">
+            <div class="card-body text-center">
+                <i class="fas fa-building fa-2x text-success mb-2"></i>
+                <h4 class="text-success">{{ office_count }}</h4>
+                <small class="text-muted">In Office</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card location-card">
+            <div class="card-body text-center">
+                <i class="fas fa-home fa-2x text-info mb-2"></i>
+                <h4 class="text-info">{{ remote_count }}</h4>
+                <small class="text-muted">Remote Work</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card location-card">
+            <div class="card-body text-center">
+                <i class="fas fa-question-circle fa-2x text-secondary mb-2"></i>
+                <h4 class="text-secondary">{{ unknown_count }}</h4>
+                <small class="text-muted">Unknown Location</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

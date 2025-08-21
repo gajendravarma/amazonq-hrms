@@ -1,0 +1,324 @@
+{% extends 'base.html' %}
+
+{% block title %}Process Payroll - HRMS{% endblock %}
+
+{% block page_title %}Process Payroll{% endblock %}
+
+{% block content %}
+<!-- Payroll Period Selection -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-alt"></i> Select Payroll Period
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Month</label>
+                        <select class="form-select" name="month" onchange="this.form.submit()">
+                            {% for month_num, month_name in months %}
+                            <option value="{{ month_num }}" {% if month_num == selected_month %}selected{% endif %}>
+                                {{ month_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Year</label>
+                        <select class="form-select" name="year" onchange="this.form.submit()">
+                            {% for year in years %}
+                            <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>
+                                {{ year }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Department</label>
+                        <select class="form-select" name="department" onchange="this.form.submit()">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                            <option value="{{ dept.id }}" {% if dept.id == selected_department %}selected{% endif %}>
+                                {{ dept.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Location</label>
+                        <select class="form-select" name="location" onchange="this.form.submit()">
+                            <option value="">All Locations</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if loc.id == selected_location %}selected{% endif %}>
+                                {{ loc.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payroll Summary -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card-primary">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Total Employees</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">{{ payroll_summary.total_employees }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card stat-card-success">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Processed</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">{{ payroll_summary.processed }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Pending</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">{{ payroll_summary.pending }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Total Amount</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">₹{{ payroll_summary.total_amount|floatformat:0 }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-rupee-sign fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bulk Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-cogs"></i> Bulk Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <button class="btn btn-primary w-100" onclick="processAllPayroll()">
+                            <i class="fas fa-play"></i> Process All Payroll
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-success w-100" onclick="generatePayslips()">
+                            <i class="fas fa-file-pdf"></i> Generate Payslips
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-info w-100" onclick="exportPayrollData()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-warning w-100" onclick="sendPayslips()">
+                            <i class="fas fa-envelope"></i> Email Payslips
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Employee Payroll List -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">
+            <i class="fas fa-list"></i> Employee Payroll - {{ selected_month_name }} {{ selected_year }}
+        </h5>
+        <div>
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="selectAll" onchange="toggleSelectAll()">
+                <label class="form-check-label" for="selectAll">Select All</label>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th width="50">
+                            <input type="checkbox" id="selectAllHeader" onchange="toggleSelectAll()">
+                        </th>
+                        <th>Employee</th>
+                        <th>Department</th>
+                        <th>Basic Salary</th>
+                        <th>Allowances</th>
+                        <th>Deductions</th>
+                        <th>Net Salary</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for payroll in employee_payrolls %}
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="employee-checkbox" value="{{ payroll.employee.id }}">
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ payroll.employee.user.get_full_name }}</strong>
+                                    <br><small class="text-muted">{{ payroll.employee.employee_id }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            {{ payroll.employee.department.name }}
+                            <br><small class="text-muted">{{ payroll.employee.designation.title }}</small>
+                        </td>
+                        <td>
+                            <strong>₹{{ payroll.basic_salary|floatformat:0 }}</strong>
+                        </td>
+                        <td>
+                            <span class="text-success">+₹{{ payroll.total_allowances|floatformat:0 }}</span>
+                            {% if payroll.overtime_amount > 0 %}
+                            <br><small class="text-info">OT: +₹{{ payroll.overtime_amount|floatformat:0 }}</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="text-danger">-₹{{ payroll.total_deductions|floatformat:0 }}</span>
+                            <br><small class="text-muted">Tax: ₹{{ payroll.tax_deduction|floatformat:0 }}</small>
+                        </td>
+                        <td>
+                            <strong class="text-primary">₹{{ payroll.net_salary|floatformat:0 }}</strong>
+                        </td>
+                        <td>
+                            {% if payroll.status == 'processed' %}
+                                <span class="badge bg-success">Processed</span>
+                            {% elif payroll.status == 'pending' %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% elif payroll.status == 'approved' %}
+                                <span class="badge bg-info">Approved</span>
+                            {% elif payroll.status == 'paid' %}
+                                <span class="badge bg-primary">Paid</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ payroll.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewPayrollDetails({{ payroll.id }})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                {% if payroll.status == 'pending' %}
+                                <button class="btn btn-sm btn-outline-success" onclick="processPayroll({{ payroll.id }})">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                                {% endif %}
+                                {% if payroll.status in 'processed,approved' %}
+                                <button class="btn btn-sm btn-outline-info" onclick="generatePayslip({{ payroll.id }})">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                                {% endif %}
+                                <button class="btn btn-sm btn-outline-secondary" onclick="editPayroll({{ payroll.id }})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">
+                            <i class="fas fa-inbox fa-2x mb-2"></i>
+                            <br>No payroll records found for the selected period
+                            <br>
+                            <button class="btn btn-primary mt-2" onclick="initializePayroll()">
+                                <i class="fas fa-plus"></i> Initialize Payroll
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if employee_payrolls.has_other_pages %}
+        <nav aria-label="Payroll pagination">
+            <ul class="pagination justify-content-center">
+                {% if employee_payrolls.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ employee_payrolls.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+                
+                {% for num in employee_payrolls.paginator.page_range %}
+                    {% if employee_payrolls.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if employee_payrolls.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ employee_payrolls.next_page_number }}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Include modals and JavaScript -->
+{% include 'payroll/process_payroll_modals.html' %}
+{% endblock %}

@@ -1,0 +1,454 @@
+{% extends 'base.html' %}
+
+{% block title %}Job Openings - HRMS{% endblock %}
+
+{% block page_title %}Current Job Openings{% endblock %}
+
+{% block content %}
+<!-- Search and Filter Section -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-search"></i> Find Your Next Opportunity
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Search Jobs</label>
+                        <input type="text" class="form-control" name="search" 
+                               value="{{ search_query }}" placeholder="Job title, skills, keywords...">
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Department</label>
+                        <select class="form-select" name="department">
+                            <option value="">All Departments</option>
+                            {% for dept in departments %}
+                            <option value="{{ dept.id }}" {% if dept.id == department_filter %}selected{% endif %}>
+                                {{ dept.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Location</label>
+                        <select class="form-select" name="location">
+                            <option value="">All Locations</option>
+                            {% for loc in locations %}
+                            <option value="{{ loc.id }}" {% if loc.id == location_filter %}selected{% endif %}>
+                                {{ loc.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Employment Type</label>
+                        <select class="form-select" name="employment_type">
+                            <option value="">All Types</option>
+                            <option value="full_time" {% if employment_type_filter == 'full_time' %}selected{% endif %}>Full Time</option>
+                            <option value="part_time" {% if employment_type_filter == 'part_time' %}selected{% endif %}>Part Time</option>
+                            <option value="contract" {% if employment_type_filter == 'contract' %}selected{% endif %}>Contract</option>
+                            <option value="internship" {% if employment_type_filter == 'internship' %}selected{% endif %}>Internship</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                            <a href="{% url 'recruitment:job_openings' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Job Listings -->
+<div class="row">
+    {% for job in job_openings %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 job-card">
+            <div class="card-body">
+                <!-- Job Header -->
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <h5 class="card-title mb-1">{{ job.job_title }}</h5>
+                        <p class="text-muted mb-0">
+                            <i class="fas fa-building"></i> {{ job.department.name }}
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-map-marker-alt"></i> {{ job.location.name }}
+                        </p>
+                    </div>
+                    <div class="text-end">
+                        {% if job.employment_type == 'full_time' %}
+                            <span class="badge bg-success">Full Time</span>
+                        {% elif job.employment_type == 'part_time' %}
+                            <span class="badge bg-info">Part Time</span>
+                        {% elif job.employment_type == 'contract' %}
+                            <span class="badge bg-warning">Contract</span>
+                        {% elif job.employment_type == 'internship' %}
+                            <span class="badge bg-primary">Internship</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Job Details -->
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <small class="text-muted">Positions Available</small>
+                        <div class="fw-bold">{{ job.positions_count }}</div>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Experience Required</small>
+                        <div class="fw-bold">{{ job.experience_required|default:"Not specified" }}</div>
+                    </div>
+                </div>
+                
+                {% if job.salary_range_min or job.salary_range_max %}
+                <div class="mb-3">
+                    <small class="text-muted">Salary Range</small>
+                    <div class="fw-bold text-success">
+                        {% if job.salary_range_min and job.salary_range_max %}
+                            ₹{{ job.salary_range_min|floatformat:0 }} - ₹{{ job.salary_range_max|floatformat:0 }}
+                        {% elif job.salary_range_min %}
+                            ₹{{ job.salary_range_min|floatformat:0 }}+
+                        {% elif job.salary_range_max %}
+                            Up to ₹{{ job.salary_range_max|floatformat:0 }}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Job Description -->
+                <div class="mb-3">
+                    <p class="card-text">{{ job.job_description|truncatewords:25 }}</p>
+                </div>
+                
+                <!-- Skills Required -->
+                {% if job.skills_required %}
+                <div class="mb-3">
+                    <small class="text-muted">Key Skills</small>
+                    <div class="mt-1">
+                        {% for skill in job.skills_required|split:"," %}
+                            {% if skill.strip %}
+                            <span class="badge bg-light text-dark me-1 mb-1">{{ skill.strip }}</span>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Posted Date -->
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="fas fa-calendar"></i> Posted {{ job.created_at|timesince }} ago
+                    </small>
+                </div>
+            </div>
+            
+            <!-- Card Footer -->
+            <div class="card-footer bg-transparent">
+                <div class="d-flex justify-content-between align-items-center">
+                    <button class="btn btn-outline-primary btn-sm" onclick="viewJobDetails({{ job.id }})">
+                        <i class="fas fa-eye"></i> View Details
+                    </button>
+                    <button class="btn btn-primary btn-sm" onclick="applyForJob({{ job.id }})">
+                        <i class="fas fa-paper-plane"></i> Apply Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="text-center py-5">
+            <i class="fas fa-briefcase fa-3x text-muted mb-3"></i>
+            <h5>No Job Openings Found</h5>
+            <p class="text-muted">
+                {% if search_query or department_filter or location_filter or employment_type_filter %}
+                    No jobs match your current search criteria. Try adjusting your filters.
+                {% else %}
+                    There are currently no open positions. Please check back later.
+                {% endif %}
+            </p>
+            {% if search_query or department_filter or location_filter or employment_type_filter %}
+            <a href="{% url 'recruitment:job_openings' %}" class="btn btn-primary">
+                <i class="fas fa-list"></i> View All Jobs
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination -->
+{% if job_openings.has_other_pages %}
+<nav aria-label="Job openings pagination">
+    <ul class="pagination justify-content-center">
+        {% if job_openings.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ job_openings.previous_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if department_filter %}&department={{ department_filter }}{% endif %}{% if location_filter %}&location={{ location_filter }}{% endif %}{% if employment_type_filter %}&employment_type={{ employment_type_filter }}{% endif %}">Previous</a>
+            </li>
+        {% endif %}
+        
+        {% for num in job_openings.paginator.page_range %}
+            {% if job_openings.number == num %}
+                <li class="page-item active">
+                    <span class="page-link">{{ num }}</span>
+                </li>
+            {% else %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ num }}{% if search_query %}&search={{ search_query }}{% endif %}{% if department_filter %}&department={{ department_filter }}{% endif %}{% if location_filter %}&location={{ location_filter }}{% endif %}{% if employment_type_filter %}&employment_type={{ employment_type_filter }}{% endif %}">{{ num }}</a>
+                </li>
+            {% endif %}
+        {% endfor %}
+        
+        {% if job_openings.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ job_openings.next_page_number }}{% if search_query %}&search={{ search_query }}{% endif %}{% if department_filter %}&department={{ department_filter }}{% endif %}{% if location_filter %}&location={{ location_filter }}{% endif %}{% if employment_type_filter %}&employment_type={{ employment_type_filter }}{% endif %}">Next</a>
+            </li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+
+<!-- Job Details Modal -->
+<div class="modal fade" id="jobDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-briefcase"></i> Job Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="jobDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="applyFromModal">
+                    <i class="fas fa-paper-plane"></i> Apply for this Job
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Application Modal -->
+<div class="modal fade" id="applicationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-paper-plane"></i> Apply for Job
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" enctype="multipart/form-data" id="applicationForm">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" name="job_id" id="applicationJobId">
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" name="full_name" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" name="email" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" name="phone" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Resume/CV *</label>
+                        <input type="file" class="form-control" name="resume" accept=".pdf,.doc,.docx" required>
+                        <small class="text-muted">Accepted formats: PDF, DOC, DOCX (Max 5MB)</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Cover Letter</label>
+                        <textarea class="form-control" name="cover_letter" rows="4" 
+                                  placeholder="Tell us why you're interested in this position..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Current/Expected Salary</label>
+                        <input type="number" class="form-control" name="expected_salary" 
+                               placeholder="Annual salary in INR">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Notice Period</label>
+                        <select class="form-select" name="notice_period">
+                            <option value="">Select notice period</option>
+                            <option value="immediate">Immediate</option>
+                            <option value="15_days">15 Days</option>
+                            <option value="1_month">1 Month</option>
+                            <option value="2_months">2 Months</option>
+                            <option value="3_months">3 Months</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.job-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e3e6f0;
+}
+
+.job-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.badge {
+    font-size: 0.75em;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentJobId = null;
+
+function viewJobDetails(jobId) {
+    currentJobId = jobId;
+    
+    // Show loading state
+    document.getElementById('jobDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading job details...</p>
+        </div>
+    `;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('jobDetailsModal')).show();
+    
+    // Fetch job details (mock implementation)
+    setTimeout(() => {
+        document.getElementById('jobDetailsContent').innerHTML = `
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                Job details would be loaded here. This is a demo implementation.
+            </div>
+        `;
+    }, 1000);
+}
+
+function applyForJob(jobId) {
+    currentJobId = jobId;
+    document.getElementById('applicationJobId').value = jobId;
+    
+    // Close job details modal if open
+    const jobDetailsModal = bootstrap.Modal.getInstance(document.getElementById('jobDetailsModal'));
+    if (jobDetailsModal) {
+        jobDetailsModal.hide();
+    }
+    
+    // Show application modal
+    new bootstrap.Modal(document.getElementById('applicationModal')).show();
+}
+
+// Handle apply from modal button
+document.getElementById('applyFromModal').addEventListener('click', function() {
+    if (currentJobId) {
+        applyForJob(currentJobId);
+    }
+});
+
+// Handle form submission
+document.getElementById('applicationForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Show loading state
+    const submitBtn = this.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    submitBtn.disabled = true;
+    
+    // Simulate form submission
+    setTimeout(() => {
+        // Hide modal
+        bootstrap.Modal.getInstance(document.getElementById('applicationModal')).hide();
+        
+        // Show success message
+        showToast('Success', 'Your application has been submitted successfully!', 'success');
+        
+        // Reset form
+        this.reset();
+        
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }, 2000);
+});
+
+function showToast(title, message, type) {
+    const toastContainer = document.getElementById('toastContainer') || createToastContainer();
+    
+    const toastId = 'toast-' + Date.now();
+    const bgClass = type === 'success' ? 'bg-success' : type === 'error' ? 'bg-danger' : 'bg-info';
+    
+    const toastHtml = `
+        <div id="${toastId}" class="toast ${bgClass} text-white" role="alert">
+            <div class="toast-header ${bgClass} text-white">
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} me-2"></i>
+                <strong class="me-auto">${title}</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+            </div>
+            <div class="toast-body">
+                ${message}
+            </div>
+        </div>
+    `;
+    
+    toastContainer.insertAdjacentHTML('beforeend', toastHtml);
+    
+    const toastElement = document.getElementById(toastId);
+    const toast = new bootstrap.Toast(toastElement);
+    toast.show();
+    
+    // Remove toast element after it's hidden
+    toastElement.addEventListener('hidden.bs.toast', () => {
+        toastElement.remove();
+    });
+}
+
+function createToastContainer() {
+    const container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container position-fixed top-0 end-0 p-3';
+    container.style.zIndex = '9999';
+    document.body.appendChild(container);
+    return container;
+}
+</script>
+{% endblock %}

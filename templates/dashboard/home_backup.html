@@ -1,0 +1,547 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - HRMS{% endblock %}
+
+{% block page_title %}
+    {% if dashboard_type == 'super_admin' %}
+        Executive Dashboard
+    {% elif dashboard_type == 'hr' %}
+        HR Dashboard
+    {% elif dashboard_type == 'manager' %}
+        Manager Dashboard
+    {% else %}
+        Employee Dashboard
+    {% endif %}
+{% endblock %}
+
+{% block content %}
+<!-- Quick Stats Cards -->
+<div class="row mb-4">
+    {% if dashboard_type == 'super_admin' %}
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Total Employees</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ total_employees }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-success">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Present Today</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ today_attendance.present }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Pending Leaves</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ pending_leaves }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-times fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Job Openings</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ active_job_openings }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-briefcase fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% elif dashboard_type == 'hr' %}
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Total Employees</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ total_employees }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Pending Approvals</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ pending_leaves }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-success">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Present Today</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ today_attendance.present }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">On Leave</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ today_attendance.on_leave }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-alt fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% elif dashboard_type == 'manager' %}
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Team Size</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ team_count }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-users fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-success">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Team Present</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ team_attendance.present }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Pending Approvals</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ pending_leave_approvals }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Team Performance</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ team_performance.avg_attendance }}%</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-chart-line fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Employee Dashboard Stats -->
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Present Days</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ monthly_attendance.present_days }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-check-circle fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Leave Days</div>
+                        <div class="h5 mb-0 font-weight-bold">{{ monthly_attendance.leave_days }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-alt fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-success">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Leave Balance</div>
+                        <div class="h5 mb-0 font-weight-bold">
+                            {% for balance in leave_balances %}
+                                {% if forloop.first %}{{ balance.available_days }}{% endif %}
+                            {% empty %}0{% endfor %}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-calendar-check fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Today Status</div>
+                        <div class="h5 mb-0 font-weight-bold">
+                            {% if today_attendance %}
+                                {{ today_attendance.status|title }}
+                            {% else %}
+                                Not Marked
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Charts and Analytics -->
+{% if dashboard_type in 'super_admin,hr' %}
+<div class="row mb-4">
+    <div class="col-xl-8 col-lg-7">
+        <div class="card">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Attendance Overview</h6>
+                <div class="dropdown no-arrow">
+                    <select id="attendanceChartPeriod" class="form-select form-select-sm">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="attendanceChart" width="100%" height="40"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-4 col-lg-5">
+        <div class="card">
+            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
+                <h6 class="m-0 font-weight-bold text-primary">Employee Distribution</h6>
+                <div class="dropdown no-arrow">
+                    <select id="distributionType" class="form-select form-select-sm">
+                        <option value="department">By Department</option>
+                        <option value="location">By Location</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-body">
+                <canvas id="distributionChart" width="100%" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Recent Activities and Quick Actions -->
+<div class="row">
+    {% if dashboard_type == 'employee' %}
+    <!-- Employee specific content -->
+    <div class="col-xl-6 col-lg-6">
+        <div class="card">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Leave Balances</h6>
+            </div>
+            <div class="card-body">
+                {% for balance in leave_balances %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span>{{ balance.leave_type.name }}</span>
+                    <span class="badge bg-primary">{{ balance.available_days }} days</span>
+                </div>
+                {% empty %}
+                <p class="text-muted">No leave balances found.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-6 col-lg-6">
+        <div class="card">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Leave Applications</h6>
+            </div>
+            <div class="card-body">
+                {% for leave in recent_leaves %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <strong>{{ leave.leave_type.name }}</strong><br>
+                        <small class="text-muted">{{ leave.start_date }} to {{ leave.end_date }}</small>
+                    </div>
+                    <span class="badge bg-{% if leave.status == 'approved' %}success{% elif leave.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                        {{ leave.status|title }}
+                    </span>
+                </div>
+                {% empty %}
+                <p class="text-muted">No recent leave applications.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Admin/HR/Manager content -->
+    <div class="col-xl-8 col-lg-7">
+        <div class="card">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Recent Activities</h6>
+            </div>
+            <div class="card-body">
+                {% if recent_notifications %}
+                {% for notification in recent_notifications %}
+                <div class="d-flex align-items-center mb-3">
+                    <div class="me-3">
+                        <i class="fas fa-{% if notification.notification_type == 'success' %}check-circle text-success{% elif notification.notification_type == 'warning' %}exclamation-triangle text-warning{% elif notification.notification_type == 'error' %}times-circle text-danger{% else %}info-circle text-info{% endif %}"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <h6 class="mb-1">{{ notification.title }}</h6>
+                        <p class="mb-1 text-muted">{{ notification.message|truncatewords:15 }}</p>
+                        <small class="text-muted">{{ notification.created_at|timesince }} ago</small>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted">No recent activities.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-xl-4 col-lg-5">
+        <div class="card">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    {% if user.role in 'super_admin,hr_admin' %}
+                    <a href="{% url 'employees:add' %}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-user-plus me-2"></i>Add Employee
+                    </a>
+                    <a href="{% url 'recruitment:job_requisition_add' %}" class="btn btn-success btn-sm">
+                        <i class="fas fa-briefcase me-2"></i>Create Job Opening
+                    </a>
+                    <a href="{% url 'payroll:process' %}" class="btn btn-info btn-sm">
+                        <i class="fas fa-money-bill-wave me-2"></i>Process Payroll
+                    </a>
+                    {% endif %}
+                    
+                    {% if user.role in 'super_admin,hr_admin,hr_manager,team_lead' %}
+                    <a href="{% url 'leave_management:pending_approvals' %}" class="btn btn-warning btn-sm">
+                        <i class="fas fa-clock me-2"></i>Pending Approvals
+                    </a>
+                    {% endif %}
+                    
+                    <a href="{% url 'attendance:mark' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-clock me-2"></i>Mark Attendance
+                    </a>
+                    <a href="{% url 'leave_management:apply' %}" class="btn btn-outline-success btn-sm">
+                        <i class="fas fa-calendar-plus me-2"></i>Apply Leave
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Attendance Chart
+{% if dashboard_type in 'super_admin,hr' %}
+let attendanceChart;
+
+function loadAttendanceChart(days = 30) {
+    fetch(`{% url 'dashboard:attendance_chart_data' %}?days=${days}`)
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('attendanceChart').getContext('2d');
+            
+            if (attendanceChart) {
+                attendanceChart.destroy();
+            }
+            
+            attendanceChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Present',
+                        data: data.present,
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }, {
+                        label: 'Absent',
+                        data: data.absent,
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        tension: 0.1
+                    }, {
+                        label: 'On Leave',
+                        data: data.on_leave,
+                        borderColor: 'rgb(255, 205, 86)',
+                        backgroundColor: 'rgba(255, 205, 86, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        });
+}
+
+// Distribution Chart
+let distributionChart;
+
+function loadDistributionChart(type = 'department') {
+    fetch(`{% url 'dashboard:employee_distribution_data' %}?type=${type}`)
+        .then(response => response.json())
+        .then(data => {
+            const ctx = document.getElementById('distributionChart').getContext('2d');
+            
+            if (distributionChart) {
+                distributionChart.destroy();
+            }
+            
+            distributionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        data: data.data,
+                        backgroundColor: [
+                            '#FF6384',
+                            '#36A2EB',
+                            '#FFCE56',
+                            '#4BC0C0',
+                            '#9966FF',
+                            '#FF9F40'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+        });
+}
+
+// Event listeners
+document.getElementById('attendanceChartPeriod').addEventListener('change', function() {
+    loadAttendanceChart(this.value);
+});
+
+document.getElementById('distributionType').addEventListener('change', function() {
+    loadDistributionChart(this.value);
+});
+
+// Load charts on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadAttendanceChart();
+    loadDistributionChart();
+});
+{% endif %}
+</script>
+{% endblock %}

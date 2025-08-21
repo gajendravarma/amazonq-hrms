@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block title %}Notifications - HRMS{% endblock %}
+
+{% block page_title %}Notifications{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- Notifications List -->
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="fas fa-bell"></i> All Notifications
+                </h5>
+                <div class="btn-group btn-group-sm">
+                    <button class="btn btn-outline-primary" onclick="markAllAsRead()">
+                        <i class="fas fa-check-double"></i> Mark All Read
+                    </button>
+                    <button class="btn btn-outline-danger" onclick="clearAllNotifications()">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                {% if notifications %}
+                <div class="list-group list-group-flush">
+                    {% for notification in notifications %}
+                    <div class="list-group-item {% if not notification.is_read %}bg-light border-start border-primary border-3{% endif %}">
+                        <div class="d-flex w-100 justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex align-items-center mb-2">
+                                    <div class="me-3">
+                                        {% if notification.notification_type == 'success' %}
+                                        <i class="fas fa-check-circle text-success fa-lg"></i>
+                                        {% elif notification.notification_type == 'warning' %}
+                                        <i class="fas fa-exclamation-triangle text-warning fa-lg"></i>
+                                        {% elif notification.notification_type == 'error' %}
+                                        <i class="fas fa-times-circle text-danger fa-lg"></i>
+                                        {% else %}
+                                        <i class="fas fa-info-circle text-info fa-lg"></i>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <h6 class="mb-1">{{ notification.title }}</h6>
+                                        <p class="mb-1 text-muted">{{ notification.message }}</p>
+                                    </div>
+                                    {% if not notification.is_read %}
+                                    <span class="badge bg-primary">New</span>
+                                    {% endif %}
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <small class="text-muted">
+                                        <i class="fas fa-clock"></i> {{ notification.created_at|timesince }} ago
+                                        {% if notification.sender %}
+                                        | From: {{ notification.sender.get_full_name }}
+                                        {% endif %}
+                                    </small>
+                                    <div class="btn-group btn-group-sm">
+                                        {% if notification.action_url %}
+                                        <a href="{{ notification.action_url }}" class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-external-link-alt"></i> View
+                                        </a>
+                                        {% endif %}
+                                        {% if not notification.is_read %}
+                                        <button class="btn btn-outline-success btn-sm" onclick="markAsRead({{ notification.id }})">
+                                            <i class="fas fa-check"></i> Mark Read
+                                        </button>
+                                        {% endif %}
+                                        <button class="btn btn-outline-danger btn-sm" onclick="deleteNotification({{ notification.id }})">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center p-3">
+                    <button class="btn btn-outline-primary" onclick="loadMoreNotifications()">
+                        <i class="fas fa-plus"></i> Load More Notifications
+                    </button>
+                </div>
+                
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+                    <h5>No notifications</h5>
+                    <p class="text-muted">You're all caught up! No new notifications to show.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Notification Settings -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-cog"></i> Notification Settings</h6>
+            </div>
+            <div class="card-body">
+                <form method="post" action="#">
+                    {% csrf_token %}
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                        <label class="form-check-label" for="emailNotifications">
+                            Email Notifications
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="leaveNotifications" checked>
+                        <label class="form-check-label" for="leaveNotifications">
+                            Leave Updates
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="attendanceNotifications" checked>
+                        <label class="form-check-label" for="attendanceNotifications">
+                            Attendance Reminders
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="payrollNotifications" checked>
+                        <label class="form-check-label" for="payrollNotifications">
+                            Payroll Updates
+                        </label>
+                    </div>
+                    <div class="form-check form-switch mb-3">
+                        <input class="form-check-input" type="checkbox" id="systemNotifications" checked>
+                        <label class="form-check-label" for="systemNotifications">
+                            System Announcements
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-sm w-100">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Notification Summary -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-chart-pie"></i> Notification Summary</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6 mb-3">
+                        <strong class="text-primary">{{ notifications|length }}</strong>
+                        <br><small class="text-muted">Total</small>
+                    </div>
+                    <div class="col-6 mb-3">
+                        <strong class="text-warning">
+                            {% for notif in notifications %}
+                                {% if not notif.is_read %}{{ forloop.counter0|add:1 }}{% endif %}
+                            {% empty %}0{% endfor %}
+                        </strong>
+                        <br><small class="text-muted">Unread</small>
+                    </div>
+                    <div class="col-6">
+                        <strong class="text-success">
+                            {% for notif in notifications %}
+                                {% if notif.notification_type == 'success' %}{{ forloop.counter0|add:1 }}{% endif %}
+                            {% empty %}0{% endfor %}
+                        </strong>
+                        <br><small class="text-muted">Success</small>
+                    </div>
+                    <div class="col-6">
+                        <strong class="text-info">
+                            {% for notif in notifications %}
+                                {% if notif.notification_type == 'info' %}{{ forloop.counter0|add:1 }}{% endif %}
+                            {% empty %}0{% endfor %}
+                        </strong>
+                        <br><small class="text-muted">Info</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-bolt"></i> Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'leave_management:apply' %}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-calendar-plus"></i> Apply for Leave
+                    </a>
+                    <a href="{% url 'attendance:mark' %}" class="btn btn-outline-success btn-sm">
+                        <i class="fas fa-clock"></i> Mark Attendance
+                    </a>
+                    <a href="{% url 'payroll:salary_slips' %}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-file-invoice-dollar"></i> View Salary Slips
+                    </a>
+                    <a href="{% url 'dashboard:profile' %}" class="btn btn-outline-secondary btn-sm">
+                        <i class="fas fa-user"></i> Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function markAsRead(notificationId) {
+    // AJAX call to mark notification as read
+    fetch(`/api/notifications/${notificationId}/mark-read/`, {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json',
+        },
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Failed to mark notification as read');
+    });
+}
+
+function markAllAsRead() {
+    if (confirm('Mark all notifications as read?')) {
+        fetch('/api/notifications/mark-all-read/', {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to mark all notifications as read');
+        });
+    }
+}
+
+function deleteNotification(notificationId) {
+    if (confirm('Delete this notification?')) {
+        fetch(`/api/notifications/${notificationId}/delete/`, {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to delete notification');
+        });
+    }
+}
+
+function clearAllNotifications() {
+    if (confirm('Clear all notifications? This action cannot be undone.')) {
+        fetch('/api/notifications/clear-all/', {
+            method: 'DELETE',
+            headers: {
+                'X-CSRFToken': getCookie('csrftoken'),
+                'Content-Type': 'application/json',
+            },
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Failed to clear notifications');
+        });
+    }
+}
+
+function loadMoreNotifications() {
+    // Implementation for loading more notifications
+    alert('Load more functionality would be implemented here');
+}
+
+// Auto-refresh notifications every 30 seconds
+setInterval(function() {
+    // Check for new notifications without full page reload
+    fetch('/api/notifications/count/')
+    .then(response => response.json())
+    .then(data => {
+        // Update notification count in navbar if needed
+        const badge = document.querySelector('.notification-badge');
+        if (badge && data.unread_count > 0) {
+            badge.textContent = data.unread_count;
+            badge.style.display = 'flex';
+        } else if (badge) {
+            badge.style.display = 'none';
+        }
+    })
+    .catch(error => console.error('Error checking notifications:', error));
+}, 30000);
+</script>
+{% endblock %}

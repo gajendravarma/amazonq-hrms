@@ -1,0 +1,435 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply for Leave - HRMS{% endblock %}
+
+{% block page_title %}Apply for Leave{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- Leave Application Form -->
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-calendar-plus"></i> Leave Application Form
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post" id="leaveApplicationForm">
+                    {% csrf_token %}
+                    
+                    <!-- Leave Type Selection -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Leave Type <span class="text-danger">*</span></label>
+                                <select class="form-select" name="leave_type" required id="leaveTypeSelect">
+                                    <option value="">Select Leave Type</option>
+                                    {% for leave_type in leave_types %}
+                                    <option value="{{ leave_type.id }}" 
+                                            data-max-days="{{ leave_type.max_consecutive_days }}"
+                                            data-notice-days="{{ leave_type.min_notice_days }}"
+                                            data-description="{{ leave_type.description }}">
+                                        {{ leave_type.name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Duration Type</label>
+                                <select class="form-select" name="duration_type" id="durationType">
+                                    <option value="full_day">Full Day</option>
+                                    <option value="half_day_morning">Half Day - Morning</option>
+                                    <option value="half_day_afternoon">Half Day - Afternoon</option>
+                                    <option value="hourly">Hourly</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Leave Type Description -->
+                    <div class="row" id="leaveTypeDescription" style="display: none;">
+                        <div class="col-12">
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle"></i>
+                                <span id="descriptionText"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Date Selection -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Start Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="start_date" required id="startDate">
+                                <div class="form-text" id="minNoticeText"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">End Date <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control" name="end_date" required id="endDate">
+                                <div class="form-text" id="maxDaysText"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hourly Leave Time Selection (Hidden by default) -->
+                    <div class="row" id="hourlyTimeSection" style="display: none;">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" class="form-control" name="start_time">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">End Time</label>
+                                <input type="time" class="form-control" name="end_time">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Total Days Display -->
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Total Days</label>
+                                <input type="text" class="form-control" id="totalDays" readonly placeholder="Will be calculated automatically">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Available Balance</label>
+                                <input type="text" class="form-control" id="availableBalance" readonly placeholder="Select leave type first">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Reason -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Reason for Leave <span class="text-danger">*</span></label>
+                                <textarea class="form-control" name="reason" rows="4" required placeholder="Please provide a detailed reason for your leave application..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Details -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Contact Details During Leave</label>
+                                <textarea class="form-control" name="contact_details" rows="2" placeholder="Phone number, email, or address where you can be reached during leave (optional)"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Emergency Contact -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Emergency Contact</label>
+                                <input type="text" class="form-control" name="emergency_contact" placeholder="Name and phone number of emergency contact (optional)">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Supporting Documents -->
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="mb-3">
+                                <label class="form-label">Supporting Documents</label>
+                                <input type="file" class="form-control" name="supporting_document" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                                <div class="form-text">Upload medical certificate or other supporting documents if required</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Actions -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <a href="{% url 'leave_management:list' %}" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Cancel
+                                </a>
+                                <div>
+                                    <button type="button" class="btn btn-outline-primary me-2" onclick="saveDraft()">
+                                        <i class="fas fa-save"></i> Save as Draft
+                                    </button>
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-paper-plane"></i> Submit Application
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <!-- Leave Balance Summary -->
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-chart-pie"></i> Leave Balance Summary</h6>
+            </div>
+            <div class="card-body">
+                {% if leave_balances %}
+                {% for balance in leave_balances %}
+                <div class="d-flex justify-content-between align-items-center mb-3 p-2 border rounded">
+                    <div>
+                        <strong>{{ balance.leave_type.name }}</strong>
+                        <br><small class="text-muted">{{ balance.leave_type.code }}</small>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge bg-primary">{{ balance.available_days }} days</span>
+                        <br><small class="text-muted">Available</small>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted">No leave balances found.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Leave Application Guidelines -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-info-circle"></i> Application Guidelines</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Apply at least 3 days in advance for planned leaves
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Medical certificate required for sick leave > 3 days
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Check your leave balance before applying
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Provide detailed reason for leave
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Ensure work handover before leave
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Recent Leave Applications -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-history"></i> Recent Applications</h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <small><strong>Annual Leave</strong></small>
+                            <span class="badge bg-success">Approved</span>
+                        </div>
+                        <small class="text-muted">Dec 15-20, 2024</small>
+                    </div>
+                    <div class="list-group-item px-0">
+                        <div class="d-flex justify-content-between">
+                            <small><strong>Sick Leave</strong></small>
+                            <span class="badge bg-warning">Pending</span>
+                        </div>
+                        <small class="text-muted">Nov 28, 2024</small>
+                    </div>
+                </div>
+                <div class="text-center mt-2">
+                    <a href="{% url 'leave_management:list' %}" class="btn btn-outline-primary btn-sm me-2">
+                        View All Applications
+                    </a>
+                    <a href="{% url 'leave_management:balance' %}" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-chart-pie"></i> Leave Balance
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Leave type selection handler
+document.getElementById('leaveTypeSelect').addEventListener('change', function() {
+    const selectedOption = this.options[this.selectedIndex];
+    const descriptionDiv = document.getElementById('leaveTypeDescription');
+    const descriptionText = document.getElementById('descriptionText');
+    const minNoticeText = document.getElementById('minNoticeText');
+    const maxDaysText = document.getElementById('maxDaysText');
+    const availableBalance = document.getElementById('availableBalance');
+    
+    if (this.value) {
+        const maxDays = selectedOption.getAttribute('data-max-days');
+        const noticeDays = selectedOption.getAttribute('data-notice-days');
+        const description = selectedOption.getAttribute('data-description');
+        
+        // Show description
+        descriptionText.textContent = description;
+        descriptionDiv.style.display = 'block';
+        
+        // Update form texts
+        minNoticeText.textContent = `Minimum ${noticeDays} days notice required`;
+        maxDaysText.textContent = maxDays > 0 ? `Maximum ${maxDays} consecutive days allowed` : '';
+        
+        // Update available balance
+        updateAvailableBalance(this.value);
+        
+        // Set minimum date
+        const minDate = new Date();
+        minDate.setDate(minDate.getDate() + parseInt(noticeDays));
+        document.getElementById('startDate').min = minDate.toISOString().split('T')[0];
+    } else {
+        descriptionDiv.style.display = 'none';
+        minNoticeText.textContent = '';
+        maxDaysText.textContent = '';
+        availableBalance.value = '';
+    }
+});
+
+// Duration type handler
+document.getElementById('durationType').addEventListener('change', function() {
+    const hourlySection = document.getElementById('hourlyTimeSection');
+    if (this.value === 'hourly') {
+        hourlySection.style.display = 'block';
+    } else {
+        hourlySection.style.display = 'none';
+    }
+    calculateTotalDays();
+});
+
+// Date change handlers
+document.getElementById('startDate').addEventListener('change', calculateTotalDays);
+document.getElementById('endDate').addEventListener('change', calculateTotalDays);
+
+function calculateTotalDays() {
+    const startDate = document.getElementById('startDate').value;
+    const endDate = document.getElementById('endDate').value;
+    const durationType = document.getElementById('durationType').value;
+    const totalDaysField = document.getElementById('totalDays');
+    
+    if (startDate && endDate) {
+        const start = new Date(startDate);
+        const end = new Date(endDate);
+        
+        if (end >= start) {
+            let days = Math.ceil((end - start) / (1000 * 60 * 60 * 24)) + 1;
+            
+            // Adjust for duration type
+            if (durationType.includes('half_day')) {
+                days = 0.5;
+            } else if (durationType === 'hourly') {
+                days = 'TBD'; // Will be calculated based on hours
+            }
+            
+            totalDaysField.value = days + (days === 1 ? ' day' : ' days');
+            
+            // Validate against available balance
+            validateLeaveBalance(days);
+        } else {
+            totalDaysField.value = '';
+        }
+    } else {
+        totalDaysField.value = '';
+    }
+}
+
+function updateAvailableBalance(leaveTypeId) {
+    const balanceField = document.getElementById('availableBalance');
+    
+    // This would typically be an AJAX call to get the balance
+    // For now, we'll use the data from the template
+    {% for balance in leave_balances %}
+    if (leaveTypeId == '{{ balance.leave_type.id }}') {
+        balanceField.value = '{{ balance.available_days }} days available';
+        return;
+    }
+    {% endfor %}
+    
+    balanceField.value = 'Balance not found';
+}
+
+function validateLeaveBalance(requestedDays) {
+    const leaveTypeId = document.getElementById('leaveTypeSelect').value;
+    const availableBalance = document.getElementById('availableBalance');
+    
+    if (leaveTypeId && typeof requestedDays === 'number') {
+        {% for balance in leave_balances %}
+        if (leaveTypeId == '{{ balance.leave_type.id }}') {
+            if (requestedDays > {{ balance.available_days }}) {
+                availableBalance.style.color = 'red';
+                availableBalance.value = 'Insufficient balance! Available: {{ balance.available_days }} days';
+            } else {
+                availableBalance.style.color = 'green';
+                availableBalance.value = '{{ balance.available_days }} days available';
+            }
+            return;
+        }
+        {% endfor %}
+    }
+}
+
+// Form validation
+document.getElementById('leaveApplicationForm').addEventListener('submit', function(e) {
+    const startDate = new Date(document.getElementById('startDate').value);
+    const endDate = new Date(document.getElementById('endDate').value);
+    const today = new Date();
+    
+    // Validate dates
+    if (startDate < today) {
+        e.preventDefault();
+        alert('Start date cannot be in the past');
+        return;
+    }
+    
+    if (endDate < startDate) {
+        e.preventDefault();
+        alert('End date cannot be before start date');
+        return;
+    }
+    
+    // Validate leave balance
+    const totalDaysText = document.getElementById('totalDays').value;
+    const requestedDays = parseFloat(totalDaysText);
+    
+    if (requestedDays) {
+        const leaveTypeId = document.getElementById('leaveTypeSelect').value;
+        {% for balance in leave_balances %}
+        if (leaveTypeId == '{{ balance.leave_type.id }}' && requestedDays > {{ balance.available_days }}) {
+            e.preventDefault();
+            alert('Insufficient leave balance. Available: {{ balance.available_days }} days');
+            return;
+        }
+        {% endfor %}
+    }
+});
+
+function saveDraft() {
+    // Implementation for saving draft
+    alert('Draft save functionality would be implemented here');
+}
+
+// Set minimum date to today
+document.getElementById('startDate').min = new Date().toISOString().split('T')[0];
+document.getElementById('endDate').min = new Date().toISOString().split('T')[0];
+</script>
+{% endblock %}

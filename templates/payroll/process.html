@@ -1,0 +1,351 @@
+{% extends 'base.html' %}
+
+{% block title %}Process Payroll - HRMS{% endblock %}
+
+{% block page_title %}Process Payroll{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-money-bill-wave"></i> Payroll Processing
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="payroll_month" class="form-label">Payroll Month *</label>
+                                <input type="month" class="form-control" id="payroll_month" name="payroll_month" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="pay_date" class="form-label">Pay Date *</label>
+                                <input type="date" class="form-control" id="pay_date" name="pay_date" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="department" class="form-label">Department</label>
+                                <select class="form-select" id="department" name="department">
+                                    <option value="">All Departments</option>
+                                    <option value="1">Human Resources</option>
+                                    <option value="2">Information Technology</option>
+                                    <option value="3">Finance</option>
+                                    <option value="4">Marketing</option>
+                                    <option value="5">Sales</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="location" class="form-label">Location</label>
+                                <select class="form-select" id="location" name="location">
+                                    <option value="">All Locations</option>
+                                    <option value="1">Head Office</option>
+                                    <option value="2">West Coast Office</option>
+                                    <option value="3">International Office</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Payroll Components</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="basic_salary" name="components" value="basic_salary" checked>
+                                    <label class="form-check-label" for="basic_salary">Basic Salary</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="allowances" name="components" value="allowances" checked>
+                                    <label class="form-check-label" for="allowances">Allowances</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="overtime" name="components" value="overtime" checked>
+                                    <label class="form-check-label" for="overtime">Overtime</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="deductions" name="components" value="deductions" checked>
+                                    <label class="form-check-label" for="deductions">Deductions</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="taxes" name="components" value="taxes" checked>
+                                    <label class="form-check-label" for="taxes">Taxes</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="bonuses" name="components" value="bonuses">
+                                    <label class="form-check-label" for="bonuses">Bonuses</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="notes" class="form-label">Processing Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Add any special notes for this payroll run..."></textarea>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'dashboard:home' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancel
+                        </a>
+                        <div>
+                            <button type="button" class="btn btn-outline-primary me-2" onclick="previewPayroll()">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-play"></i> Process Payroll
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Payroll Information
+                </h6>
+            </div>
+            <div class="card-body">
+                <h6 class="text-primary">Processing Steps</h6>
+                <ol class="small">
+                    <li>Select payroll month and pay date</li>
+                    <li>Choose departments/locations</li>
+                    <li>Select payroll components</li>
+                    <li>Preview calculations</li>
+                    <li>Process payroll</li>
+                    <li>Generate pay slips</li>
+                </ol>
+                
+                <hr>
+                
+                <h6 class="text-primary">Important Notes</h6>
+                <ul class="small">
+                    <li>Ensure attendance data is complete</li>
+                    <li>Verify overtime calculations</li>
+                    <li>Check leave deductions</li>
+                    <li>Review tax calculations</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-chart-bar"></i> Payroll Summary
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between mb-2">
+                    <small>Total Employees:</small>
+                    <strong>150</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <small>Active Employees:</small>
+                    <strong>145</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <small>Last Processed:</small>
+                    <strong>July 2025</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <small>Pending Approvals:</small>
+                    <strong>3</strong>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-history"></i> Recent Payrolls
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item px-0 py-2">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>July 2025</strong>
+                                <small class="text-muted d-block">145 employees</small>
+                            </div>
+                            <span class="badge bg-success">Completed</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item px-0 py-2">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>June 2025</strong>
+                                <small class="text-muted d-block">142 employees</small>
+                            </div>
+                            <span class="badge bg-success">Completed</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item px-0 py-2">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <strong>May 2025</strong>
+                                <small class="text-muted d-block">140 employees</small>
+                            </div>
+                            <span class="badge bg-success">Completed</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Preview Modal -->
+<div class="modal fade" id="previewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Payroll Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContent">
+                    <div class="text-center">
+                        <div class="spinner-border" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2">Calculating payroll...</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Export Preview</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Set default values
+document.addEventListener('DOMContentLoaded', function() {
+    // Set current month
+    const now = new Date();
+    const currentMonth = now.toISOString().slice(0, 7);
+    document.getElementById('payroll_month').value = currentMonth;
+    
+    // Set pay date to last day of current month
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    document.getElementById('pay_date').value = lastDay.toISOString().split('T')[0];
+});
+
+// Preview payroll function
+function previewPayroll() {
+    const modal = new bootstrap.Modal(document.getElementById('previewModal'));
+    modal.show();
+    
+    // Simulate API call for preview
+    setTimeout(function() {
+        document.getElementById('previewContent').innerHTML = `
+            <div class="table-responsive">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Employees</th>
+                            <th>Gross Pay</th>
+                            <th>Deductions</th>
+                            <th>Net Pay</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Human Resources</td>
+                            <td>25</td>
+                            <td>$125,000</td>
+                            <td>$25,000</td>
+                            <td>$100,000</td>
+                        </tr>
+                        <tr>
+                            <td>Information Technology</td>
+                            <td>45</td>
+                            <td>$270,000</td>
+                            <td>$54,000</td>
+                            <td>$216,000</td>
+                        </tr>
+                        <tr>
+                            <td>Sales</td>
+                            <td>35</td>
+                            <td>$175,000</td>
+                            <td>$35,000</td>
+                            <td>$140,000</td>
+                        </tr>
+                        <tr>
+                            <td>Marketing</td>
+                            <td>20</td>
+                            <td>$100,000</td>
+                            <td>$20,000</td>
+                            <td>$80,000</td>
+                        </tr>
+                        <tr>
+                            <td>Finance</td>
+                            <td>20</td>
+                            <td>$120,000</td>
+                            <td>$24,000</td>
+                            <td>$96,000</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-primary">
+                            <th>Total</th>
+                            <th>145</th>
+                            <th>$790,000</th>
+                            <th>$158,000</th>
+                            <th>$632,000</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        `;
+    }, 2000);
+}
+
+// Form validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const payrollMonth = document.getElementById('payroll_month').value;
+    const payDate = document.getElementById('pay_date').value;
+    
+    if (!payrollMonth || !payDate) {
+        e.preventDefault();
+        alert('Please select both payroll month and pay date.');
+        return false;
+    }
+    
+    if (confirm('Are you sure you want to process payroll? This action cannot be undone.')) {
+        // Show processing indicator
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+        submitBtn.disabled = true;
+    } else {
+        e.preventDefault();
+    }
+});
+</script>
+{% endblock %}

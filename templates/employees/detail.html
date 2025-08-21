@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ employee.user.get_full_name }} - Employee Details{% endblock %}
+
+{% block page_title %}Employee Details{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <!-- Employee Profile Card -->
+        <div class="card">
+            <div class="card-body text-center">
+                {% if employee.user.profile_picture %}
+                <img src="{{ employee.user.profile_picture.url }}" class="rounded-circle mb-3" width="120" height="120">
+                {% else %}
+                <div class="bg-primary rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 120px; height: 120px;">
+                    <i class="fas fa-user fa-3x text-white"></i>
+                </div>
+                {% endif %}
+                
+                <h4>{{ employee.user.get_full_name }}</h4>
+                <p class="text-muted">{{ employee.designation.title }}</p>
+                <p class="text-muted">{{ employee.department.name }}</p>
+                
+                <div class="row text-center">
+                    <div class="col-6">
+                        <strong>{{ employee.employee_id }}</strong>
+                        <br><small class="text-muted">Employee ID</small>
+                    </div>
+                    <div class="col-6">
+                        <span class="badge bg-{% if employee.employment_status == 'active' %}success{% else %}secondary{% endif %} p-2">
+                            {{ employee.employment_status|title }}
+                        </span>
+                        <br><small class="text-muted">Status</small>
+                    </div>
+                </div>
+                
+                {% if user.is_hr_admin %}
+                <div class="mt-3">
+                    <a href="{% url 'employees:edit' employee.pk %}" class="btn btn-warning btn-sm">
+                        <i class="fas fa-edit"></i> Edit Employee
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Quick Stats -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-chart-bar"></i> Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-12 mb-2">
+                        <strong>{{ employee.years_of_service|floatformat:1 }}</strong>
+                        <br><small class="text-muted">Years of Service</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs" id="employeeTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button">
+                    <i class="fas fa-user"></i> Personal Info
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="employment-tab" data-bs-toggle="tab" data-bs-target="#employment" type="button">
+                    <i class="fas fa-briefcase"></i> Employment
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="education-tab" data-bs-toggle="tab" data-bs-target="#education" type="button">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="skills-tab" data-bs-toggle="tab" data-bs-target="#skills" type="button">
+                    <i class="fas fa-cogs"></i> Skills
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="documents-tab" data-bs-toggle="tab" data-bs-target="#documents" type="button">
+                    <i class="fas fa-file-alt"></i> Documents
+                </button>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content" id="employeeTabsContent">
+            <!-- Personal Info Tab -->
+            <div class="tab-pane fade show active" id="personal" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-info-circle"></i> Basic Information</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Full Name:</strong></td>
+                                        <td>{{ employee.user.get_full_name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Email:</strong></td>
+                                        <td>{{ employee.user.email }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Phone:</strong></td>
+                                        <td>{{ employee.user.phone_number|default:"Not provided" }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Username:</strong></td>
+                                        <td>{{ employee.user.username }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-map-marker-alt"></i> Location Information</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Office Location:</strong></td>
+                                        <td>{{ employee.location.name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>City:</strong></td>
+                                        <td>{{ employee.location.city }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Country:</strong></td>
+                                        <td>{{ employee.location.country }}</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Employment Tab -->
+            <div class="tab-pane fade" id="employment" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-briefcase"></i> Job Information</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Employee ID:</strong></td>
+                                        <td>{{ employee.employee_id }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Department:</strong></td>
+                                        <td>{{ employee.department.name }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Designation:</strong></td>
+                                        <td>{{ employee.designation.title }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Employment Type:</strong></td>
+                                        <td>{{ employee.employment_type|title }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Status:</strong></td>
+                                        <td>
+                                            <span class="badge bg-{% if employee.employment_status == 'active' %}success{% else %}secondary{% endif %}">
+                                                {{ employee.employment_status|title }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-calendar"></i> Employment Dates</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Date of Joining:</strong></td>
+                                        <td>{{ employee.date_of_joining }}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Years of Service:</strong></td>
+                                        <td>{{ employee.years_of_service|floatformat:1 }} years</td>
+                                    </tr>
+                                    {% if employee.date_of_confirmation %}
+                                    <tr>
+                                        <td><strong>Confirmation Date:</strong></td>
+                                        <td>{{ employee.date_of_confirmation }}</td>
+                                    </tr>
+                                    {% endif %}
+                                    {% if user.is_hr_admin and employee.current_salary %}
+                                    <tr>
+                                        <td><strong>Current Salary:</strong></td>
+                                        <td>${{ employee.current_salary|floatformat:0 }}</td>
+                                    </tr>
+                                    {% endif %}
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Education Tab -->
+            <div class="tab-pane fade" id="education" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-graduation-cap"></i> Educational Qualifications</h6>
+                        {% if education %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Level</th>
+                                        <th>Institution</th>
+                                        <th>Degree</th>
+                                        <th>Field of Study</th>
+                                        <th>Year</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for edu in education %}
+                                    <tr>
+                                        <td>{{ edu.get_level_display }}</td>
+                                        <td>{{ edu.institution }}</td>
+                                        <td>{{ edu.degree }}</td>
+                                        <td>{{ edu.field_of_study }}</td>
+                                        <td>{{ edu.start_year }} - {{ edu.end_year|default:"Present" }}</td>
+                                        <td>{{ edu.grade_percentage|default:"-" }}{% if edu.grade_percentage %}%{% endif %}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No education records found.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Skills Tab -->
+            <div class="tab-pane fade" id="skills" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-cogs"></i> Skills & Competencies</h6>
+                        {% if skills %}
+                        <div class="row">
+                            {% for skill in skills %}
+                            <div class="col-md-6 mb-3">
+                                <div class="border rounded p-3">
+                                    <h6>{{ skill.skill_name }}</h6>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="badge bg-primary">{{ skill.get_proficiency_level_display }}</span>
+                                        <small class="text-muted">{{ skill.years_of_experience }} years</small>
+                                    </div>
+                                    {% if skill.is_certified %}
+                                    <small class="text-success"><i class="fas fa-certificate"></i> Certified</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No skills recorded.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Documents Tab -->
+            <div class="tab-pane fade" id="documents" role="tabpanel">
+                <div class="card">
+                    <div class="card-body">
+                        <h6><i class="fas fa-file-alt"></i> Employee Documents</h6>
+                        {% if documents %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Document Type</th>
+                                        <th>Title</th>
+                                        <th>Upload Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for doc in documents %}
+                                    <tr>
+                                        <td>{{ doc.get_document_type_display }}</td>
+                                        <td>{{ doc.title }}</td>
+                                        <td>{{ doc.created_at|date:"M d, Y" }}</td>
+                                        <td>
+                                            {% if doc.file %}
+                                            <a href="{{ doc.file.url }}" class="btn btn-sm btn-outline-primary" target="_blank">
+                                                <i class="fas fa-download"></i> Download
+                                            </a>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <p class="text-muted">No documents uploaded.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-12">
+        <a href="{% url 'employees:list' %}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Employee List
+        </a>
+    </div>
+</div>
+{% endblock %}

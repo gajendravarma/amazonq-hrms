@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+
+{% block title %}Leave Balance - HRMS{% endblock %}
+
+{% block page_title %}Leave Balance{% endblock %}
+
+{% block content %}
+<!-- Employee Info Card -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                    <i class="fas fa-user"></i> {{ employee.user.get_full_name }}
+                    <small class="ms-2">{{ employee.employee_id }}</small>
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3">
+                        <strong>Department:</strong> {{ employee.department.name }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Designation:</strong> {{ employee.designation.title }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Joining Date:</strong> {{ employee.date_of_joining|date:"M d, Y" }}
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Year:</strong> {{ current_year }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leave Balance Summary -->
+<div class="row mb-4">
+    {% for balance in leave_balances %}
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card h-100">
+            <div class="card-header bg-{% if balance.leave_type.name == 'Annual Leave' %}success{% elif balance.leave_type.name == 'Sick Leave' %}warning{% elif balance.leave_type.name == 'Casual Leave' %}info{% else %}secondary{% endif %} text-white">
+                <h6 class="mb-0">
+                    <i class="fas fa-calendar-alt"></i> {{ balance.leave_type.name }}
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="border-end">
+                            <h4 class="text-primary mb-0">{{ balance.allocated_days|floatformat:0 }}</h4>
+                            <small class="text-muted">Allocated</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border-end">
+                            <h4 class="text-danger mb-0">{{ balance.used_days|floatformat:0 }}</h4>
+                            <small class="text-muted">Used</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <h4 class="text-success mb-0">{{ balance.available_days|floatformat:0 }}</h4>
+                        <small class="text-muted">Available</small>
+                    </div>
+                </div>
+                
+                <!-- Progress Bar -->
+                <div class="mt-3">
+                    {% if balance.allocated_days > 0 %}
+                        {% widthratio balance.used_days balance.allocated_days 100 as usage_percentage %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-{% if usage_percentage < 50 %}success{% elif usage_percentage < 80 %}warning{% else %}danger{% endif %}" 
+                                 style="width: {{ usage_percentage }}%"></div>
+                        </div>
+                        <small class="text-muted">{{ usage_percentage }}% used</small>
+                    {% else %}
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar bg-secondary" style="width: 0%"></div>
+                        </div>
+                        <small class="text-muted">No allocation</small>
+                    {% endif %}
+                </div>
+                
+                <!-- Additional Info -->
+                <div class="mt-3">
+                    {% if balance.pending_days > 0 %}
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">Pending Approval:</small>
+                        <small class="text-warning">{{ balance.pending_days|floatformat:0 }} days</small>
+                    </div>
+                    {% endif %}
+                    {% if balance.carry_forward_days > 0 %}
+                    <div class="d-flex justify-content-between">
+                        <small class="text-muted">Carry Forward:</small>
+                        <small class="text-info">{{ balance.carry_forward_days|floatformat:0 }} days</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer text-center">
+                <a href="{% url 'leave_management:apply' %}?leave_type={{ balance.leave_type.id }}" 
+                   class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-plus"></i> Apply Leave
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="fas fa-info-circle fa-2x mb-3"></i>
+            <h5>No Leave Balances Found</h5>
+            <p class="mb-0">No leave balances have been allocated for the current year.</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="btn-group" role="group">
+                    <a href="{% url 'leave_management:apply' %}" class="btn btn-success">
+                        <i class="fas fa-plus-circle"></i> Apply for Leave
+                    </a>
+                    <a href="{% url 'leave_management:list' %}" class="btn btn-primary">
+                        <i class="fas fa-list"></i> View Applications
+                    </a>
+                    <a href="{% url 'leave_management:list' %}?status=pending_approval" class="btn btn-warning">
+                        <i class="fas fa-clock"></i> Pending Applications
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Leave History -->
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-history"></i> Recent Leave History
+                </h6>
+            </div>
+            <div class="card-body">
+                {% if leave_history %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Period</th>
+                                <th>Days</th>
+                                <th>Reason</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for leave in leave_history %}
+                            <tr>
+                                <td>
+                                    <span class="badge bg-{% if leave.leave_type.name == 'Annual Leave' %}success{% elif leave.leave_type.name == 'Sick Leave' %}warning{% elif leave.leave_type.name == 'Casual Leave' %}info{% else %}secondary{% endif %}">
+                                        {{ leave.leave_type.name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong>{{ leave.start_date|date:"M d, Y" }}</strong>
+                                    {% if leave.start_date != leave.end_date %}
+                                        to <strong>{{ leave.end_date|date:"M d, Y" }}</strong>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ leave.total_days|floatformat:0 }}</strong> day{{ leave.total_days|floatformat:0|pluralize }}
+                                </td>
+                                <td>
+                                    <small>{{ leave.reason|truncatewords:8 }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{% if leave.status == 'approved' %}success{% elif leave.status == 'pending_approval' %}warning{% elif leave.status == 'rejected' %}danger{% else %}secondary{% endif %}">
+                                        {{ leave.get_status_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="text-center mt-3">
+                    <a href="{% url 'leave_management:list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-eye"></i> View All Applications
+                    </a>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                    <h6>No Leave History</h6>
+                    <p class="text-muted mb-3">You haven't taken any approved leaves yet.</p>
+                    <a href="{% url 'leave_management:apply' %}" class="btn btn-primary">
+                        <i class="fas fa-plus-circle"></i> Apply for Your First Leave
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leave Policy Information -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Leave Policy Information
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Leave Guidelines</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i> Annual leaves can be carried forward (max 5 days)</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Sick leaves require medical certificate for 3+ days</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Casual leaves cannot be carried forward</li>
+                            <li><i class="fas fa-check text-success me-2"></i> Apply leaves at least 2 days in advance</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="text-primary">Contact Information</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-user text-info me-2"></i> <strong>HR Team:</strong> hr@company.com</li>
+                            <li><i class="fas fa-phone text-info me-2"></i> <strong>HR Helpline:</strong> +1-234-567-8900</li>
+                            <li><i class="fas fa-clock text-info me-2"></i> <strong>Office Hours:</strong> 9:00 AM - 6:00 PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Auto-refresh page every 5 minutes to keep balance data current
+setTimeout(function() {
+    location.reload();
+}, 300000); // 5 minutes
+
+// Tooltip initialization for progress bars
+document.addEventListener('DOMContentLoaded', function() {
+    // Add tooltips to progress bars
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach(function(bar) {
+        bar.setAttribute('title', 'Leave usage progress');
+        bar.setAttribute('data-bs-toggle', 'tooltip');
+    });
+    
+    // Initialize Bootstrap tooltips if available
+    if (typeof bootstrap !== 'undefined' && bootstrap.Tooltip) {
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,284 @@
+{% extends 'base.html' %}
+
+{% block title %}Leave Management - HRMS{% endblock %}
+
+{% block page_title %}Leave Management{% endblock %}
+
+{% block content %}
+<!-- Quick Actions -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-alt"></i> Leave Applications
+                    </h5>
+                    <div>
+                        <a href="{% url 'leave_management:apply' %}" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Apply for Leave
+                        </a>
+                        <a href="{% url 'leave_management:balance' %}" class="btn btn-outline-info">
+                            <i class="fas fa-chart-pie"></i> Leave Balance
+                        </a>
+                        {% if user.is_manager or user.is_hr_admin %}
+                        <a href="{% url 'leave_management:pending_approvals' %}" class="btn btn-outline-warning">
+                            <i class="fas fa-clock"></i> Pending Approvals
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select" name="status">
+                            <option value="">All Status</option>
+                            <option value="pending_approval" {% if status_filter == 'pending_approval' %}selected{% endif %}>Pending Approval</option>
+                            <option value="approved" {% if status_filter == 'approved' %}selected{% endif %}>Approved</option>
+                            <option value="rejected" {% if status_filter == 'rejected' %}selected{% endif %}>Rejected</option>
+                            <option value="cancelled" {% if status_filter == 'cancelled' %}selected{% endif %}>Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label">Leave Type</label>
+                        <select class="form-select" name="leave_type">
+                            <option value="">All Types</option>
+                            {% for leave_type in leave_types %}
+                            <option value="{{ leave_type.id }}" {% if leave_type_filter == leave_type.id|stringformat:"s" %}selected{% endif %}>
+                                {{ leave_type.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% if user.is_hr_admin or user.is_manager %}
+                    <div class="col-md-3">
+                        <label class="form-label">Employee</label>
+                        <select class="form-select" name="employee">
+                            <option value="">All Employees</option>
+                            {% for employee in employees %}
+                            <option value="{{ employee.id }}" {% if employee_filter == employee.id|stringformat:"s" %}selected{% endif %}>
+                                {{ employee.user.get_full_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    {% endif %}
+                    <div class="col-md-3">
+                        <label class="form-label">&nbsp;</label>
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-filter"></i> Filter
+                            </button>
+                            <a href="{% url 'leave_management:list' %}" class="btn btn-outline-secondary">
+                                <i class="fas fa-times"></i> Clear
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Leave Applications List -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-list"></i> Leave Applications
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if leave_applications %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Employee</th>
+                        <th>Leave Type</th>
+                        <th>Duration</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leave_applications %}
+                    <tr>
+                        <td>
+                            <strong>{{ leave.application_id }}</strong>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-primary rounded-circle me-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                    <i class="fas fa-user text-white"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ leave.employee.user.get_full_name }}</strong>
+                                    <br><small class="text-muted">{{ leave.employee.employee_id }}</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ leave.leave_type.name }}</span>
+                        </td>
+                        <td>
+                            <strong>{{ leave.total_days }}</strong> day{{ leave.total_days|pluralize }}
+                        </td>
+                        <td>{{ leave.start_date|date:"M d, Y" }}</td>
+                        <td>{{ leave.end_date|date:"M d, Y" }}</td>
+                        <td>
+                            {% if leave.status == 'pending_approval' %}
+                                <span class="badge bg-warning">Pending Approval</span>
+                            {% elif leave.status == 'approved' %}
+                                <span class="badge bg-success">Approved</span>
+                            {% elif leave.status == 'rejected' %}
+                                <span class="badge bg-danger">Rejected</span>
+                            {% elif leave.status == 'cancelled' %}
+                                <span class="badge bg-secondary">Cancelled</span>
+                            {% else %}
+                                <span class="badge bg-light text-dark">{{ leave.get_status_display }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ leave.applied_date|date:"M d, Y" }}</td>
+                        <td>
+                            <div class="btn-group" role="group">
+                                <button class="btn btn-sm btn-outline-primary" onclick="viewLeaveDetails({{ leave.id }})">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                {% if leave.status == 'pending_approval' and user.is_manager %}
+                                <a href="{% url 'leave_management:approve_leave' leave.id %}" class="btn btn-sm btn-outline-success">
+                                    <i class="fas fa-check"></i>
+                                </a>
+                                {% endif %}
+                                {% if leave.employee == current_employee and leave.status == 'pending_approval' %}
+                                <button class="btn btn-sm btn-outline-danger" onclick="cancelLeave({{ leave.id }})">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                                {% endif %}
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Leave applications pagination">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+                
+                {% for num in page_obj.paginator.page_range %}
+                    {% if page_obj.number == num %}
+                        <li class="page-item active">
+                            <span class="page-link">{{ num }}</span>
+                        </li>
+                    {% else %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                        </li>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+            <h5>No Leave Applications Found</h5>
+            <p class="text-muted">
+                {% if status_filter or leave_type_filter or employee_filter %}
+                    No leave applications match your current filters.
+                {% else %}
+                    No leave applications have been submitted yet.
+                {% endif %}
+            </p>
+            <a href="{% url 'leave_management:apply' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Apply for Leave
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Leave Details Modal -->
+<div class="modal fade" id="leaveDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-calendar-alt"></i> Leave Application Details
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="leaveDetailsContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function viewLeaveDetails(leaveId) {
+    // Show loading state
+    document.getElementById('leaveDetailsContent').innerHTML = `
+        <div class="text-center py-4">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading leave details...</p>
+        </div>
+    `;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('leaveDetailsModal')).show();
+    
+    // Fetch leave details (mock implementation)
+    setTimeout(() => {
+        document.getElementById('leaveDetailsContent').innerHTML = `
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                Leave details would be loaded here. This is a demo implementation.
+            </div>
+        `;
+    }, 1000);
+}
+
+function cancelLeave(leaveId) {
+    if (confirm('Are you sure you want to cancel this leave application?')) {
+        // Implementation for cancelling leave
+        alert('Leave cancellation functionality would be implemented here');
+    }
+}
+</script>
+{% endblock %}

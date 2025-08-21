@@ -1,0 +1,2295 @@
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Invalid HTTP_HOST header: '192.168.2.128:8000'. You may need to add '192.168.2.128' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+  File "/usr/local/lib/python3.10/dist-packages/django/http/request.py", line 150, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '192.168.2.128:8000'. You may need to add '192.168.2.128' to ALLOWED_HOSTS.
+Bad Request: /
+"GET / HTTP/1.1" 400 69015
+Invalid HTTP_HOST header: '192.168.2.128:8000'. You may need to add '192.168.2.128' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/utils/deprecation.py", line 133, in __call__
+    response = self.process_request(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/middleware/common.py", line 48, in process_request
+    host = request.get_host()
+  File "/usr/local/lib/python3.10/dist-packages/django/http/request.py", line 150, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '192.168.2.128:8000'. You may need to add '192.168.2.128' to ALLOWED_HOSTS.
+Bad Request: /favicon.ico
+"GET /favicon.ico HTTP/1.1" 400 68986
+/root/hrms_project/hrms/settings.py changed, reloading.
+/root/hrms_project/hrms/settings.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/ HTTP/1.1" 404 5040
+/root/hrms_project/hrms/urls.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/dashboard/urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3834
+Not Found: /favicon.ico
+"GET /favicon.ico HTTP/1.1" 404 3348
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3834
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3834
+Not Found: /login
+"GET /login HTTP/1.1" 404 3330
+"GET /admin HTTP/1.1" 301 0
+"GET /admin/ HTTP/1.1" 302 0
+"GET /admin/login/?next=/admin/ HTTP/1.1" 200 4181
+"GET /static/admin/css/base.css HTTP/1.1" 200 21207
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2929
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2694
+"GET /static/admin/js/theme.js HTTP/1.1" 200 1943
+"GET /static/admin/css/responsive.css HTTP/1.1" 200 18533
+"GET /static/admin/css/login.css HTTP/1.1" 200 958
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+"POST /admin/login/?next=/admin/ HTTP/1.1" 200 4342
+"POST /admin/login/?next=/admin/ HTTP/1.1" 200 4343
+"POST /admin/login/?next=/admin/ HTTP/1.1" 200 4342
+"POST /admin/login/?next=/admin/ HTTP/1.1" 302 0
+"GET /admin/ HTTP/1.1" 200 7436
+"GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+"GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+"GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+"GET /admin/accounts/user/ HTTP/1.1" 200 26795
+"GET /static/admin/js/admin/RelatedObjectLookups.js HTTP/1.1" 200 8943
+"GET /static/admin/js/core.js HTTP/1.1" 200 5682
+"GET /static/admin/css/changelists.css HTTP/1.1" 200 6566
+"GET /static/admin/js/jquery.init.js HTTP/1.1" 200 347
+"GET /admin/jsi18n/ HTTP/1.1" 200 3343
+"GET /static/admin/js/vendor/jquery/jquery.js HTTP/1.1" 200 292458
+"GET /static/admin/js/prepopulate.js HTTP/1.1" 200 1531
+"GET /static/admin/js/actions.js HTTP/1.1" 200 7872
+"GET /static/admin/js/urlify.js HTTP/1.1" 200 7887
+"GET /static/admin/js/vendor/xregexp/xregexp.js HTTP/1.1" 200 232381
+"GET /static/admin/img/search.svg HTTP/1.1" 200 458
+"GET /static/admin/img/icon-yes.svg HTTP/1.1" 200 436
+"GET /static/admin/js/filters.js HTTP/1.1" 200 978
+"GET /static/admin/img/tooltag-add.svg HTTP/1.1" 200 331
+"GET /static/admin/img/sorting-icons.svg HTTP/1.1" 200 1097
+"GET /admin/auth/group/ HTTP/1.1" 200 8710
+"GET /admin/jsi18n/ HTTP/1.1" 200 3343
+"GET /admin/notifications/notification/ HTTP/1.1" 200 10336
+"GET /admin/jsi18n/ HTTP/1.1" 200 3343
+"GET /admin/accounts/user/ HTTP/1.1" 200 26795
+"GET /admin/jsi18n/ HTTP/1.1" 200 3343
+"GET /admin/accounts/userprofile/ HTTP/1.1" 200 10188
+"GET /admin/jsi18n/ HTTP/1.1" 200 3343
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=location HTTP/1.1" 200 91
+Internal Server Error: /employees/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/employees/views.py", line 9, in employee_list
+    return render(request, 'employees/list.html', {'employees': employees})
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: employees/list.html
+"GET /employees/ HTTP/1.1" 500 89380
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+Internal Server Error: /attendance/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/attendance/views.py", line 7, in attendance_list
+    return render(request, 'attendance/list.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: attendance/list.html
+"GET /attendance/ HTTP/1.1" 500 86367
+Internal Server Error: /leave/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 7, in leave_list
+    return render(request, 'leave_management/list.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/list.html
+"GET /leave/ HTTP/1.1" 500 86465
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+Internal Server Error: /payroll/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 7, in payroll_list
+    return render(request, 'payroll/list.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/list.html
+"GET /payroll/ HTTP/1.1" 500 86211
+Internal Server Error: /recruitment/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 7, in recruitment_list
+    return render(request, 'recruitment/list.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/list.html
+"GET /recruitment/ HTTP/1.1" 500 86429
+Internal Server Error: /employees/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/employees/views.py", line 9, in employee_list
+    return render(request, 'employees/list.html', {'employees': employees})
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: employees/list.html
+"GET /employees/ HTTP/1.1" 500 89380
+"GET /admin HTTP/1.1" 301 0
+"GET /admin/ HTTP/1.1" 200 7436
+"GET /static/admin/css/base.css HTTP/1.1" 200 21207
+"GET /static/admin/css/dark_mode.css HTTP/1.1" 200 2929
+"GET /static/admin/css/nav_sidebar.css HTTP/1.1" 200 2694
+"GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+"GET /static/admin/css/responsive.css HTTP/1.1" 200 18533
+"GET /static/admin/js/theme.js HTTP/1.1" 200 1943
+"GET /static/admin/js/nav_sidebar.js HTTP/1.1" 200 3063
+"GET /static/admin/img/icon-addlink.svg HTTP/1.1" 200 331
+"GET /static/admin/img/icon-changelink.svg HTTP/1.1" 200 380
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+Internal Server Error: /employees/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/employees/views.py", line 9, in employee_list
+    return render(request, 'employees/list.html', {'employees': employees})
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: employees/list.html
+"GET /employees/ HTTP/1.1" 500 89380
+/root/hrms_project/employees/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/employees/urls.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/urls.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/leave_management/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/leave_management/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/leave_management/urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+Internal Server Error: /attendance/report/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/attendance/views.py", line 296, in attendance_report
+    return render(request, 'attendance/report.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: attendance/report.html
+"GET /attendance/report/ HTTP/1.1" 500 111594
+"GET /attendance/?page=2&date_from=2025-07-21&date_to=2025-08-20 HTTP/1.1" 200 60485
+"GET /attendance/?page=3&date_from=2025-07-21&date_to=2025-08-20 HTTP/1.1" 200 60273
+"GET /attendance/?date_from=2025-07-21&date_to=2025-08-20&employee=11&status= HTTP/1.1" 200 60698
+Internal Server Error: /attendance/report/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/attendance/views.py", line 296, in attendance_report
+    return render(request, 'attendance/report.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: attendance/report.html
+"GET /attendance/report/ HTTP/1.1" 500 111666
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+Internal Server Error: /employees/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/employees/views.py", line 135, in add_employee
+    return render(request, 'employees/add.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: employees/add.html
+"GET /employees/add/ HTTP/1.1" 500 91504
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 14, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 87002
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 293, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/pending_approvals.html
+"GET /leave/pending-approvals/ HTTP/1.1" 500 87922
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+Internal Server Error: /dashboard/profile/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/dashboard/views.py", line 354, in profile
+    return render(request, 'dashboard/profile.html', {
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: dashboard/profile.html
+"GET /dashboard/profile/ HTTP/1.1" 500 86716
+Internal Server Error: /dashboard/notifications/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/dashboard/views.py", line 369, in notifications
+    return render(request, 'dashboard/notifications.html', {
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: dashboard/notifications.html
+"GET /dashboard/notifications/ HTTP/1.1" 500 87675
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/profile/ HTTP/1.1" 200 21846
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+Internal Server Error: /leave/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 80, in leave_list
+    return render(request, 'leave_management/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/list.html
+"GET /leave/ HTTP/1.1" 500 95043
+Internal Server Error: /leave/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 80, in leave_list
+    return render(request, 'leave_management/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/list.html
+"GET /leave/ HTTP/1.1" 500 95043
+Internal Server Error: /payroll/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 49, in payroll_list
+    return render(request, 'payroll/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/list.html
+"GET /payroll/ HTTP/1.1" 500 95830
+"GET /dashboard/profile/ HTTP/1.1" 200 21846
+"GET /dashboard/notifications/ HTTP/1.1" 200 22915
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/add/ HTTP/1.1" 200 28730
+"GET /attendance/ HTTP/1.1" 200 60473
+Internal Server Error: /leave/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 80, in leave_list
+    return render(request, 'leave_management/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/list.html
+"GET /leave/ HTTP/1.1" 500 95043
+Internal Server Error: /payroll/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 49, in payroll_list
+    return render(request, 'payroll/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/list.html
+"GET /payroll/ HTTP/1.1" 500 95830
+Internal Server Error: /recruitment/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 7, in recruitment_list
+    return render(request, 'recruitment/list.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/list.html
+"GET /recruitment/ HTTP/1.1" 500 86430
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 175, in process_payroll
+    return render(request, 'payroll/process.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/process.html
+"GET /payroll/process/ HTTP/1.1" 500 86016
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/ HTTP/1.1" 200 19809
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/add/ HTTP/1.1" 200 28730
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 14, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 87002
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 179, in translate_token
+    op = OPERATORS[token]
+KeyError: 'today|add_days:3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 293, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 952, in do_if
+    condition = TemplateIfParser(parser, bits).parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 885, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 170, in __init__
+    mapped_tokens.append(self.translate_token(token))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 181, in translate_token
+    return self.create_var(token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 888, in create_var
+    return TemplateLiteral(self.template_parser.compile_filter(value), value)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 698, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 606, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_days'
+"GET /leave/pending-approvals/ HTTP/1.1" 500 327286
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20287
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 14, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html')
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 87002
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 175, in process_payroll
+    return render(request, 'payroll/process.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/process.html
+"GET /payroll/process/ HTTP/1.1" 500 86016
+/root/hrms_project/leave_management/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/urls.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/payroll/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/recruitment/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/recruitment/views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET / HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3830
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3830
+"GET /leave/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/leave/ HTTP/1.1" 404 3826
+"GET /leave/pending-approvals/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/leave/pending-approvals/ HTTP/1.1" 404 3844
+"GET /payroll/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/payroll/ HTTP/1.1" 404 3828
+"GET /payroll/process/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/payroll/process/ HTTP/1.1" 404 3836
+"GET /recruitment/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/recruitment/ HTTP/1.1" 404 3832
+"GET /recruitment/job-openings/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/recruitment/job-openings/ HTTP/1.1" 404 3845
+"GET /attendance/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/attendance/ HTTP/1.1" 404 3831
+"GET /attendance/mark/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/attendance/mark/ HTTP/1.1" 404 3836
+"GET /employees/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/employees/ HTTP/1.1" 404 3830
+"GET /dashboard/ HTTP/1.1" 302 0
+Not Found: /accounts/login/
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 404 3830
+/root/hrms_project/accounts/urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET /accounts/login/ HTTP/1.1" 200 8904
+"GET /dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 200 8904
+"GET /dashboard/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/dashboard/ HTTP/1.1" 200 8904
+"GET /leave/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/leave/ HTTP/1.1" 200 8904
+"GET /leave/pending-approvals/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/leave/pending-approvals/ HTTP/1.1" 200 8904
+"GET /payroll/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/payroll/ HTTP/1.1" 200 8904
+"GET /payroll/process/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/payroll/process/ HTTP/1.1" 200 8904
+"GET /recruitment/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/recruitment/ HTTP/1.1" 200 8904
+"GET /recruitment/job-openings/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/recruitment/job-openings/ HTTP/1.1" 200 8904
+"GET /attendance/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/attendance/ HTTP/1.1" 200 8904
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/attendance/mark/ HTTP/1.1" 200 8904
+"GET /employees/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/employees/ HTTP/1.1" 200 8904
+"GET /dashboard/ HTTP/1.1" 200 19827
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89529
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122766
+"GET /dashboard/profile/ HTTP/1.1" 200 21846
+Internal Server Error: /payroll/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 51, in payroll_list
+    return render(request, 'payroll/list.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 61, in render
+    return self.template.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 175, in render
+    return self._render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 167, in _render
+    return self.nodelist.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 157, in render
+    return compiled_parent._render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 167, in _render
+    return self.nodelist.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 321, in render
+    return nodelist.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 63, in render
+    result = block.nodelist.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 321, in render
+    return nodelist.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 1005, in <listcomp>
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 238, in render
+    nodelist.append(node.render_annotated(context))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 966, in render_annotated
+    return self.render(context)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 471, in render
+    url = reverse(view_name, args=args, kwargs=kwargs, current_app=current_app)
+  File "/usr/local/lib/python3.10/dist-packages/django/urls/base.py", line 88, in reverse
+    return resolver._reverse_with_prefix(view, prefix, *args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/urls/resolvers.py", line 828, in _reverse_with_prefix
+    raise NoReverseMatch(msg)
+django.urls.exceptions.NoReverseMatch: Reverse for 'download_salary_slip' with arguments '('',)' not found. 1 pattern(s) tried: ['payroll/salary\\-slip/(?P<pk>[0-9]+)/download/\\Z']
+"GET /payroll/ HTTP/1.1" 500 276313
+/root/hrms_project/payroll/views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET /payroll/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/payroll/ HTTP/1.1" 200 8904
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /payroll/process/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/payroll/process/ HTTP/1.1" 200 8904
+"GET /leave/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/leave/ HTTP/1.1" 200 8904
+"GET /leave/pending-approvals/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/leave/pending-approvals/ HTTP/1.1" 200 8904
+"GET /recruitment/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/recruitment/ HTTP/1.1" 200 8904
+"GET /recruitment/job-openings/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/recruitment/job-openings/ HTTP/1.1" 200 8904
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /accounts/login/?next=/attendance/mark/ HTTP/1.1" 200 8904
+"GET /payroll/salary-slip/6/download/ HTTP/1.1" 302 0
+Internal Server Error: /payroll/salary-slips/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 83, in salary_slips
+    return render(request, 'payroll/salary_slips.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: payroll/salary_slips.html
+"GET /payroll/salary-slips/ HTTP/1.1" 500 88622
+"GET /leave/ HTTP/1.1" 200 54588
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20305
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /leave/balance/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20305
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /recruitment/ HTTP/1.1" 200 36846
+"GET /dashboard/profile/ HTTP/1.1" 200 21846
+"GET /dashboard/notifications/ HTTP/1.1" 200 22933
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /dashboard/ HTTP/1.1" 200 19827
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 601
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89529
+Watching for file changes with StatReloader
+"GET /dashboard/ HTTP/1.1" 200 19828
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /employees/add/ HTTP/1.1" 200 28730
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89529
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89529
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122766
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 179, in translate_token
+    op = OPERATORS[token]
+KeyError: 'today|add_days:3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 222, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 952, in do_if
+    condition = TemplateIfParser(parser, bits).parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 885, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 170, in __init__
+    mapped_tokens.append(self.translate_token(token))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 181, in translate_token
+    return self.create_var(token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 888, in create_var
+    return TemplateLiteral(self.template_parser.compile_filter(value), value)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 698, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 606, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_days'
+"GET /leave/pending-approvals/ HTTP/1.1" 500 328803
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20306
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/profile/ HTTP/1.1" 200 21846
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /dashboard/ HTTP/1.1" 200 19828
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/ HTTP/1.1" 200 19828
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122766
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 179, in translate_token
+    op = OPERATORS[token]
+KeyError: 'today|add_days:3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 222, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 952, in do_if
+    condition = TemplateIfParser(parser, bits).parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 885, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 170, in __init__
+    mapped_tokens.append(self.translate_token(token))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 181, in translate_token
+    return self.create_var(token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 888, in create_var
+    return TemplateLiteral(self.template_parser.compile_filter(value), value)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 698, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 606, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_days'
+"GET /leave/pending-approvals/ HTTP/1.1" 500 328803
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20306
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/ HTTP/1.1" 200 19828
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20306
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12303
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/overtime/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/balance/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20318
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /attendance/?page=2&date_from=2025-07-22&date_to=2025-08-21 HTTP/1.1" 200 60485
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20308
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /recruitment/ HTTP/1.1" 200 36791
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89531
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122766
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 179, in translate_token
+    op = OPERATORS[token]
+KeyError: 'today|add_days:3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 222, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 952, in do_if
+    condition = TemplateIfParser(parser, bits).parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 885, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 170, in __init__
+    mapped_tokens.append(self.translate_token(token))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 181, in translate_token
+    return self.create_var(token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 888, in create_var
+    return TemplateLiteral(self.template_parser.compile_filter(value), value)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 698, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 606, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_days'
+"GET /leave/pending-approvals/ HTTP/1.1" 500 328803
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20308
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20308
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /dashboard/ HTTP/1.1" 200 19830
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /employees/ HTTP/1.1" 200 51233
+"GET /attendance/ HTTP/1.1" 200 60473
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /payroll/ HTTP/1.1" 200 45701
+"GET /leave/ HTTP/1.1" 200 54118
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 20308
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /recruitment/ HTTP/1.1" 200 36856
+"GET /payroll/ HTTP/1.1" 200 45701
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122764
+"GET /dashboard/notifications/ HTTP/1.1" 200 22937
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17956
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /employees/ HTTP/1.1" 200 45623
+"GET /dashboard/ HTTP/1.1" 200 17475
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 45623
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/ HTTP/1.1" 200 17475
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/overtime/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/ HTTP/1.1" 200 17475
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /employees/ HTTP/1.1" 200 45623
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/overtime/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /attendance/ HTTP/1.1" 200 13980
+"GET /attendance/report/ HTTP/1.1" 200 15636
+"GET /leave/ HTTP/1.1" 200 15198
+"GET /leave/apply/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 17953
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 577
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12303
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /dashboard/profile/ HTTP/1.1" 200 20861
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/regularize/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/mark/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 12305
+"GET /attendance/ HTTP/1.1" 200 13503
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/regularize/ HTTP/1.1" 200 15608
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/overtime/ HTTP/1.1" 200 14931
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /dashboard/ HTTP/1.1" 200 11826
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/apply/ HTTP/1.1" 200 27552
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/apply/ HTTP/1.1" 200 27552
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/?date_from=2025-07-18&date_to=2025-08-21&status= HTTP/1.1" 200 60835
+"GET /attendance/?date_from=2025-08-02&date_to=2025-08-21&status= HTTP/1.1" 200 46205
+"GET /dashboard/ HTTP/1.1" 200 11826
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 17620
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/urls.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/regularize/ HTTP/1.1" 200 15608
+"GET /dashboard/ HTTP/1.1" 200 11826
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /dashboard/profile/ HTTP/1.1" 200 23260
+"GET /dashboard/notifications/ HTTP/1.1" 200 21992
+/root/hrms_project/attendance/models.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /dashboard/ HTTP/1.1" 200 11826
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/views.py changed, reloading.
+Watching for file changes with StatReloader
+/root/hrms_project/attendance/urls.py changed, reloading.
+Watching for file changes with StatReloader
+Watching for file changes with StatReloader
+Internal Server Error: /attendance/location-tracking/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/attendance/views.py", line 471, in location_tracking
+    return render(request, 'attendance/location_tracking.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 953, in do_if
+    nodelist = parser.parse(("elif", "else", "endif"))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 484, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 482, in parse
+    filter_expression = self.compile_filter(token.contents)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 703, in __init__
+    raise TemplateSyntaxError(
+django.template.exceptions.TemplateSyntaxError: Could not parse the remainder: ':'check_in'' from 'record.get_location_summary:'check_in''
+"GET /dashboard/ HTTP/1.1" 200 11826
+"GET /attendance/ HTTP/1.1" 200 60835
+"GET /attendance/mark/ HTTP/1.1" 200 25346
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 26017
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /dashboard/ HTTP/1.1" 200 11827
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /leave/ HTTP/1.1" 200 14303
+"GET /leave/apply/ HTTP/1.1" 200 27552
+"POST /leave/apply/ HTTP/1.1" 302 0
+"GET /leave/ HTTP/1.1" 200 17197
+"GET /dashboard/ HTTP/1.1" 200 12184
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /leave/ HTTP/1.1" 200 16692
+"GET /dashboard/ HTTP/1.1" 200 12184
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /leave/ HTTP/1.1" 200 16692
+"GET /dashboard/ HTTP/1.1" 200 12184
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /leave/ HTTP/1.1" 200 16692
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 19175
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /leave/ HTTP/1.1" 200 57196
+Internal Server Error: /leave/pending-approvals/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 179, in translate_token
+    op = OPERATORS[token]
+KeyError: 'today|add_days:3'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 222, in pending_approvals
+    return render(request, 'leave_management/pending_approvals.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 15, in get_template
+    return engine.get_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/backends/django.py", line 33, in get_template
+    return Template(self.engine.get_template(template_name), self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 175, in get_template
+    template, origin = self.find_template(template_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/engine.py", line 157, in find_template
+    template = loader.get_template(name, skip=skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/cached.py", line 57, in get_template
+    template = super().get_template(template_name, skip)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loaders/base.py", line 28, in get_template
+    return Template(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 154, in __init__
+    self.nodelist = self.compile_nodelist()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 200, in compile_nodelist
+    return parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 293, in do_extends
+    nodelist = parser.parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader_tags.py", line 232, in do_block
+    nodelist = parser.parse(("endblock",))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 853, in do_for
+    nodelist_loop = parser.parse(
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 513, in parse
+    raise self.error(token, e)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 511, in parse
+    compiled_result = compile_func(self, token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 952, in do_if
+    condition = TemplateIfParser(parser, bits).parse()
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 885, in __init__
+    super().__init__(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 170, in __init__
+    mapped_tokens.append(self.translate_token(token))
+  File "/usr/local/lib/python3.10/dist-packages/django/template/smartif.py", line 181, in translate_token
+    return self.create_var(token)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/defaulttags.py", line 888, in create_var
+    return TemplateLiteral(self.template_parser.compile_filter(value), value)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 600, in compile_filter
+    return FilterExpression(token, self)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 698, in __init__
+    filter_func = parser.find_filter(filter_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/base.py", line 606, in find_filter
+    raise TemplateSyntaxError("Invalid filter: '%s'" % filter_name)
+django.template.exceptions.TemplateSyntaxError: Invalid filter: 'add_days'
+"GET /leave/pending-approvals/ HTTP/1.1" 500 329040
+/root/hrms_project/leave_management/views.py changed, reloading.
+Watching for file changes with StatReloader
+"GET /leave/ HTTP/1.1" 200 61164
+Internal Server Error: /leave/balance/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 190, in leave_balance
+    return render(request, 'leave_management/balance.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/balance.html
+"GET /leave/balance/ HTTP/1.1" 500 89630
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/pending-approvals/ HTTP/1.1" 200 116652
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/api/attendance-chart/?days=90 HTTP/1.1" 200 626
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/api/employee-distribution/?type=location HTTP/1.1" 200 92
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /employees/?search=&department=3&location=1 HTTP/1.1" 200 12691
+"GET /employees/?search=&department=3&location= HTTP/1.1" 200 12683
+"GET /employees/?search=&department=1&location= HTTP/1.1" 200 26245
+"GET /employees/?search=&department=4&location= HTTP/1.1" 200 22474
+"GET /recruitment/ HTTP/1.1" 200 36844
+Not Found: /recruitment/job-requisition/edit/1/
+"GET /recruitment/job-requisition/edit/1/ HTTP/1.1" 404 4073
+"GET /recruitment/ HTTP/1.1" 200 36844
+Not Found: /recruitment/job-requisition/edit/3/
+"GET /recruitment/job-requisition/edit/3/ HTTP/1.1" 404 4073
+"GET /recruitment/ HTTP/1.1" 200 36844
+Not Found: /recruitment/job-requisition/edit/2/
+"GET /recruitment/job-requisition/edit/2/ HTTP/1.1" 404 4073
+"GET /recruitment/ HTTP/1.1" 200 36844
+"GET /recruitment/ HTTP/1.1" 200 36844
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89524
+"GET /recruitment/ HTTP/1.1" 200 36844
+"GET /recruitment/ HTTP/1.1" 200 36844
+"GET /payroll/ HTTP/1.1" 200 46668
+"GET /leave/ HTTP/1.1" 200 61164
+Internal Server Error: /leave/balance/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 190, in leave_balance
+    return render(request, 'leave_management/balance.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/balance.html
+"GET /leave/balance/ HTTP/1.1" 500 89630
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/pending-approvals/ HTTP/1.1" 200 116652
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/apply/ HTTP/1.1" 200 35989
+"GET /recruitment/ HTTP/1.1" 200 36849
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/add/ HTTP/1.1" 200 28723
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /attendance/ HTTP/1.1" 200 62691
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /payroll/ HTTP/1.1" 200 46668
+"GET /recruitment/ HTTP/1.1" 200 36849
+"GET /dashboard/profile/ HTTP/1.1" 200 24219
+"GET /dashboard/notifications/ HTTP/1.1" 200 22940
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /attendance/ HTTP/1.1" 200 62691
+"GET /attendance/?page=2&date_from=2025-07-22&date_to=2025-08-21 HTTP/1.1" 200 62419
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /dashboard/profile/ HTTP/1.1" 200 24219
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /attendance/ HTTP/1.1" 200 62691
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/ HTTP/1.1" 200 61164
+Internal Server Error: /leave/balance/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 190, in leave_balance
+    return render(request, 'leave_management/balance.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/balance.html
+"GET /leave/balance/ HTTP/1.1" 500 89630
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/pending-approvals/ HTTP/1.1" 200 116652
+"GET /leave/ HTTP/1.1" 200 61164
+Internal Server Error: /leave/balance/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/leave_management/views.py", line 190, in leave_balance
+    return render(request, 'leave_management/balance.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: leave_management/balance.html
+"GET /leave/balance/ HTTP/1.1" 500 89630
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/ HTTP/1.1" 200 61164
+"GET /leave/balance/ HTTP/1.1" 200 27103
+"GET /leave/apply/ HTTP/1.1" 200 36173
+"POST /leave/apply/ HTTP/1.1" 302 0
+"GET /leave/ HTTP/1.1" 200 62170
+"GET /leave/ HTTP/1.1" 200 61665
+"GET /leave/balance/ HTTP/1.1" 200 27358
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /attendance/ HTTP/1.1" 200 62691
+"GET /leave/ HTTP/1.1" 200 61665
+"GET /payroll/ HTTP/1.1" 200 46668
+"GET /recruitment/ HTTP/1.1" 200 36849
+"GET /dashboard/profile/ HTTP/1.1" 200 24219
+"GET /dashboard/notifications/ HTTP/1.1" 200 22940
+Not Found: /api/notifications/count/
+"GET /api/notifications/count/ HTTP/1.1" 404 3904
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /attendance/mark/ HTTP/1.1" 200 26516
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 14850
+"GET /attendance/ HTTP/1.1" 200 60903
+"GET /attendance/mark/ HTTP/1.1" 200 25524
+"POST /attendance/mark/ HTTP/1.1" 302 0
+"GET /attendance/mark/ HTTP/1.1" 200 25595
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /attendance/overtime/ HTTP/1.1" 200 14931
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /leave/ HTTP/1.1" 200 18817
+"GET /dashboard/notifications/ HTTP/1.1" 200 21992
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /leave/ HTTP/1.1" 200 18817
+"GET /leave/ HTTP/1.1" 200 18817
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /attendance/regularize/ HTTP/1.1" 200 15632
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /leave/ HTTP/1.1" 200 18817
+"GET /dashboard/ HTTP/1.1" 200 14374
+"GET /attendance/ HTTP/1.1" 200 60990
+"GET /leave/ HTTP/1.1" 200 18817
+"GET /dashboard/profile/ HTTP/1.1" 200 23260
+"GET /dashboard/notifications/ HTTP/1.1" 200 21992
+"GET /dashboard/logout/ HTTP/1.1" 302 0
+"GET /dashboard/login/ HTTP/1.1" 200 9222
+"POST /dashboard/login/ HTTP/1.1" 302 0
+"GET /dashboard/ HTTP/1.1" 200 19175
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 500 89522
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /payroll/process/ HTTP/1.1" 500 122855
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /attendance/mark/ HTTP/1.1" 200 26516
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /leave/apply/ HTTP/1.1" 200 36166
+"GET /dashboard/ HTTP/1.1" 200 18694
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/employee-distribution/?type=location HTTP/1.1" 200 92
+"GET /leave/apply/ HTTP/1.1" 200 36166
+Internal Server Error: /recruitment/job-requisition/add/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/recruitment/views.py", line 120, in add_job_requisition
+    return render(request, 'recruitment/add_job_requisition.html', context)
+  File "/usr/local/lib/python3.10/dist-packages/django/shortcuts.py", line 24, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 61, in render_to_string
+    template = get_template(template_name, using=using)
+  File "/usr/local/lib/python3.10/dist-packages/django/template/loader.py", line 19, in get_template
+    raise TemplateDoesNotExist(template_name, chain=chain)
+django.template.exceptions.TemplateDoesNotExist: recruitment/add_job_requisition.html
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+Internal Server Error: /payroll/process/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.10/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/contrib/auth/decorators.py", line 23, in _wrapper_view
+    return view_func(request, *args, **kwargs)
+  File "/root/hrms_project/payroll/views.py", line 143, in process_payroll
+    payroll_record = PayrollRecord.objects.filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1436, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1454, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/query.py", line 1461, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1545, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1576, in _add_q
+    child_clause, needed_inner = self.build_filter(
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1491, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1312, in build_lookup
+    lhs = self.try_transform(lhs, lookup_name)
+  File "/usr/local/lib/python3.10/dist-packages/django/db/models/sql/query.py", line 1356, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'month' for ForeignKey or join on the field not permitted.
+"GET /leave/apply/ HTTP/1.1" 200 36166
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/attendance-chart/?days=7 HTTP/1.1" 200 194
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /payroll/ HTTP/1.1" 200 46668
+"GET /employees/ HTTP/1.1" 200 51795
+"GET /recruitment/ HTTP/1.1" 200 36769
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /recruitment/job-requisition/add/ HTTP/1.1" 200 20803
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /attendance/mark/ HTTP/1.1" 200 26516
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602
+"GET /dashboard/ HTTP/1.1" 200 33580
+"GET /dashboard/api/employee-distribution/?type=department HTTP/1.1" 200 147
+"GET /dashboard/api/attendance-chart/?days=30 HTTP/1.1" 200 602

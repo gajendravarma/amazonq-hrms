@@ -1,0 +1,404 @@
+{% extends 'base.html' %}
+
+{% block title %}Pending Leave Approvals - HRMS{% endblock %}
+
+{% block page_title %}Pending Leave Approvals{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card stat-card-warning">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Pending Approvals</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">{{ pending_leaves|length }}</div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-clock fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card stat-card-info">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1">Urgent (< 3 days)</div>
+                        <div class="h5 mb-0 font-weight-bold text-white">
+                            {{ urgent_count }}
+                        </div>
+                    </div>
+                    <div class="col-auto">
+                        <i class="fas fa-exclamation-triangle fa-2x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="fas fa-tasks"></i> Leave Applications Awaiting Your Approval
+        </h5>
+    </div>
+    <div class="card-body">
+        {% if pending_leaves %}
+        <div class="row">
+            {% for leave in pending_leaves %}
+            <div class="col-md-6 mb-4">
+                <div class="card border-left-warning">
+                    <div class="card-body">
+                        <!-- Employee Info -->
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">{{ leave.employee.user.get_full_name }}</h6>
+                                <small class="text-muted">{{ leave.employee.employee_id }} | {{ leave.employee.designation.title }}</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Leave Details -->
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Leave Type:</strong>
+                                <br><span class="badge bg-info">{{ leave.leave_type.name }}</span>
+                            </div>
+                            <div class="col-6">
+                                <strong>Duration:</strong>
+                                <br>{{ leave.total_days }} day{{ leave.total_days|pluralize }}
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Start Date:</strong>
+                                <br>{{ leave.start_date|date:"M d, Y" }}
+                            </div>
+                            <div class="col-6">
+                                <strong>End Date:</strong>
+                                <br>{{ leave.end_date|date:"M d, Y" }}
+                            </div>
+                        </div>
+                        
+                        <!-- Urgency Indicator -->
+                        {% if leave.start_date <= urgent_threshold %}
+                        <div class="alert alert-warning py-2 mb-3">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Urgent:</strong> Leave starts in {{ leave.start_date|timeuntil }}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Reason -->
+                        <div class="mb-3">
+                            <strong>Reason:</strong>
+                            <p class="text-muted mb-0">{{ leave.reason|truncatewords:20 }}</p>
+                        </div>
+                        
+                        <!-- Application Details -->
+                        <div class="mb-3">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> Applied: {{ leave.applied_date|date:"M d, Y H:i" }}
+                                <br><i class="fas fa-clock"></i> Application ID: {{ leave.application_id }}
+                            </small>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <button class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewLeaveModal{{ leave.id }}">
+                                <i class="fas fa-eye"></i> View Details
+                            </button>
+                            <div>
+                                <button class="btn btn-success btn-sm me-1" onclick="approveLeave({{ leave.id }})">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="btn btn-danger btn-sm" onclick="rejectLeave({{ leave.id }})">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Leave Detail Modal -->
+            <div class="modal fade" id="viewLeaveModal{{ leave.id }}" tabindex="-1">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">
+                                <i class="fas fa-calendar-alt"></i> Leave Application Details
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Employee Information</h6>
+                                    <table class="table table-sm">
+                                        <tr>
+                                            <td><strong>Name:</strong></td>
+                                            <td>{{ leave.employee.user.get_full_name }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Employee ID:</strong></td>
+                                            <td>{{ leave.employee.employee_id }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Department:</strong></td>
+                                            <td>{{ leave.employee.department.name }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Designation:</strong></td>
+                                            <td>{{ leave.employee.designation.title }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Leave Information</h6>
+                                    <table class="table table-sm">
+                                        <tr>
+                                            <td><strong>Leave Type:</strong></td>
+                                            <td>{{ leave.leave_type.name }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Duration:</strong></td>
+                                            <td>{{ leave.total_days }} day{{ leave.total_days|pluralize }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Start Date:</strong></td>
+                                            <td>{{ leave.start_date|date:"M d, Y" }}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>End Date:</strong></td>
+                                            <td>{{ leave.end_date|date:"M d, Y" }}</td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Reason for Leave</h6>
+                                    <div class="border rounded p-3 bg-light">
+                                        {{ leave.reason }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {% if leave.contact_details %}
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Contact Details During Leave</h6>
+                                    <div class="border rounded p-3 bg-light">
+                                        {{ leave.contact_details }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row mt-3">
+                                <div class="col-12">
+                                    <h6>Application Timeline</h6>
+                                    <ul class="list-unstyled">
+                                        <li class="mb-2">
+                                            <i class="fas fa-paper-plane text-primary"></i>
+                                            <strong>Applied:</strong> {{ leave.applied_date|date:"M d, Y H:i" }}
+                                        </li>
+                                        <li class="mb-2">
+                                            <i class="fas fa-clock text-warning"></i>
+                                            <strong>Status:</strong> {{ leave.get_status_display }}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <button type="button" class="btn btn-success" onclick="approveLeave({{ leave.id }})">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="rejectLeave({{ leave.id }})">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+            <h5>All Caught Up!</h5>
+            <p class="text-muted">No pending leave approvals at the moment.</p>
+            <a href="{% url 'leave_management:list' %}" class="btn btn-primary">
+                <i class="fas fa-list"></i> View All Leave Applications
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Approval Modal -->
+<div class="modal fade" id="approvalModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="approvalModalTitle">
+                    <i class="fas fa-check"></i> Approve Leave Application
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" id="approvalForm">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <input type="hidden" name="action" id="approvalAction">
+                    <div class="mb-3">
+                        <label class="form-label">Comments</label>
+                        <textarea class="form-control" name="comments" rows="3" placeholder="Add your comments (optional)"></textarea>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <span id="approvalMessage">Are you sure you want to approve this leave application?</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success" id="approvalSubmitBtn">
+                        <i class="fas fa-check"></i> Confirm Approval
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let currentLeaveId = null;
+
+function approveLeave(leaveId) {
+    currentLeaveId = leaveId;
+    document.getElementById('approvalAction').value = 'approve';
+    document.getElementById('approvalModalTitle').innerHTML = '<i class="fas fa-check"></i> Approve Leave Application';
+    document.getElementById('approvalMessage').textContent = 'Are you sure you want to approve this leave application?';
+    document.getElementById('approvalSubmitBtn').innerHTML = '<i class="fas fa-check"></i> Confirm Approval';
+    document.getElementById('approvalSubmitBtn').className = 'btn btn-success';
+    
+    // Set form action
+    document.getElementById('approvalForm').action = `/leave/approve/${leaveId}/`;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('approvalModal')).show();
+}
+
+function rejectLeave(leaveId) {
+    currentLeaveId = leaveId;
+    document.getElementById('approvalAction').value = 'reject';
+    document.getElementById('approvalModalTitle').innerHTML = '<i class="fas fa-times"></i> Reject Leave Application';
+    document.getElementById('approvalMessage').textContent = 'Are you sure you want to reject this leave application? Please provide a reason.';
+    document.getElementById('approvalSubmitBtn').innerHTML = '<i class="fas fa-times"></i> Confirm Rejection';
+    document.getElementById('approvalSubmitBtn').className = 'btn btn-danger';
+    
+    // Set form action
+    document.getElementById('approvalForm').action = `/leave/approve/${leaveId}/`;
+    
+    // Show modal
+    new bootstrap.Modal(document.getElementById('approvalModal')).show();
+}
+
+// Bulk approval functionality
+function selectAll() {
+    const checkboxes = document.querySelectorAll('.leave-checkbox');
+    const selectAllCheckbox = document.getElementById('selectAll');
+    
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = selectAllCheckbox.checked;
+    });
+    
+    updateBulkActions();
+}
+
+function updateBulkActions() {
+    const checkedBoxes = document.querySelectorAll('.leave-checkbox:checked');
+    const bulkActions = document.getElementById('bulkActions');
+    
+    if (checkedBoxes.length > 0) {
+        bulkActions.style.display = 'block';
+        document.getElementById('selectedCount').textContent = checkedBoxes.length;
+    } else {
+        bulkActions.style.display = 'none';
+    }
+}
+
+function bulkApprove() {
+    const checkedBoxes = document.querySelectorAll('.leave-checkbox:checked');
+    const leaveIds = Array.from(checkedBoxes).map(cb => cb.value);
+    
+    if (leaveIds.length === 0) {
+        alert('Please select leave applications to approve');
+        return;
+    }
+    
+    if (confirm(`Approve ${leaveIds.length} selected leave applications?`)) {
+        // Implementation for bulk approval
+        alert('Bulk approval functionality would be implemented here');
+    }
+}
+
+function bulkReject() {
+    const checkedBoxes = document.querySelectorAll('.leave-checkbox:checked');
+    const leaveIds = Array.from(checkedBoxes).map(cb => cb.value);
+    
+    if (leaveIds.length === 0) {
+        alert('Please select leave applications to reject');
+        return;
+    }
+    
+    if (confirm(`Reject ${leaveIds.length} selected leave applications?`)) {
+        // Implementation for bulk rejection
+        alert('Bulk rejection functionality would be implemented here');
+    }
+}
+
+// Auto-refresh every 2 minutes to check for new applications
+setInterval(function() {
+    // Check for new pending applications
+    fetch('/api/leave/pending-count/')
+    .then(response => response.json())
+    .then(data => {
+        const currentCount = {{ pending_leaves|length }};
+        if (data.count > currentCount) {
+            // Show notification about new applications
+            const toast = document.createElement('div');
+            toast.className = 'toast position-fixed top-0 end-0 m-3';
+            toast.innerHTML = `
+                <div class="toast-header">
+                    <i class="fas fa-bell text-primary me-2"></i>
+                    <strong class="me-auto">New Leave Application</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+                </div>
+                <div class="toast-body">
+                    New leave applications are pending your approval.
+                    <div class="mt-2">
+                        <button class="btn btn-primary btn-sm" onclick="location.reload()">Refresh</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(toast);
+            new bootstrap.Toast(toast).show();
+        }
+    })
+    .catch(error => console.error('Error checking for new applications:', error));
+}, 120000); // 2 minutes
+</script>
+{% endblock %}

@@ -1,0 +1,566 @@
+{% extends 'base.html' %}
+
+{% block title %}Mark Attendance - HRMS{% endblock %}
+
+{% block page_title %}Mark Attendance{% endblock %}
+
+{% block extra_css %}
+<style>
+.attendance-card {
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+.attendance-card:hover {
+    transform: translateY(-2px);
+}
+
+.time-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.location-badge {
+    background: linear-gradient(45deg, #3498db, #2980b9);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 8px;
+}
+
+.status-present { background-color: #27ae60; }
+.status-absent { background-color: #e74c3c; }
+.status-break { background-color: #f39c12; }
+
+.action-btn {
+    border-radius: 25px;
+    padding: 12px 30px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    transform: scale(1.05);
+}
+
+.location-info {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Real-time Status Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card attendance-card bg-gradient-primary text-white">
+                <div class="card-body text-center">
+                    <div class="row align-items-center">
+                        <div class="col-md-4">
+                            <h3 class="time-display" id="currentTime">--:--:--</h3>
+                            <small>Current Time</small>
+                        </div>
+                        <div class="col-md-4">
+                            <h4 id="currentDate">{{ today|date:"F d, Y" }}</h4>
+                            <small>{{ today|date:"l" }}</small>
+                        </div>
+                        <div class="col-md-4">
+                            <div id="attendanceStatus">
+                                <span class="status-indicator status-absent"></span>
+                                <span id="statusText">Not Marked</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Attendance Interface -->
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Today's Attendance Card -->
+            <div class="card attendance-card mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-calendar-check text-primary"></i> 
+                        Today's Attendance
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center" id="attendanceDetails">
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 h-100">
+                                <i class="fas fa-sign-in-alt fa-2x text-success mb-2"></i>
+                                <h6>Check In</h6>
+                                <div id="checkInTime" class="fw-bold text-success">--:--</div>
+                                <small id="checkInLocation" class="text-muted">Not marked</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 h-100">
+                                <i class="fas fa-sign-out-alt fa-2x text-danger mb-2"></i>
+                                <h6>Check Out</h6>
+                                <div id="checkOutTime" class="fw-bold text-danger">--:--</div>
+                                <small id="checkOutLocation" class="text-muted">Not marked</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 h-100">
+                                <i class="fas fa-clock fa-2x text-primary mb-2"></i>
+                                <h6>Work Hours</h6>
+                                <div id="workHours" class="fw-bold text-primary">0.0h</div>
+                                <small class="text-muted">Total time</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 h-100">
+                                <i class="fas fa-coffee fa-2x text-warning mb-2"></i>
+                                <h6>Break Time</h6>
+                                <div id="breakTime" class="fw-bold text-warning">0 min</div>
+                                <small class="text-muted">Total break</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location Information -->
+            <div class="card attendance-card mb-4">
+                <div class="card-body location-info">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h6 class="mb-1">
+                                <i class="fas fa-map-marker-alt"></i> Current Location
+                            </h6>
+                            <div id="currentLocation" class="h5 mb-0">Detecting location...</div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <button class="btn btn-light btn-sm" onclick="refreshLocation()">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <small id="locationAccuracy" class="opacity-75">Accuracy: Unknown</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="card attendance-card">
+                <div class="card-body text-center">
+                    <div id="actionButtons" class="d-flex flex-wrap justify-content-center gap-3">
+                        <!-- Buttons will be dynamically generated -->
+                    </div>
+                    
+                    <div id="completedMessage" class="alert alert-success mt-3" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <strong>Attendance Complete!</strong> 
+                        You have successfully completed your attendance for today.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <!-- Quick Stats -->
+            <div class="card attendance-card mb-4">
+                <div class="card-header bg-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-chart-line text-info"></i> This Week
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <div class="border-end">
+                                <h4 class="text-success mb-0">5</h4>
+                                <small class="text-muted">Present</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <h4 class="text-primary mb-0">42.5h</h4>
+                            <small class="text-muted">Work Hours</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="card attendance-card mb-4">
+                <div class="card-header bg-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-history text-secondary"></i> Recent Activity
+                    </h6>
+                </div>
+                <div class="card-body">
+                    {% if recent_attendance %}
+                    <div class="list-group list-group-flush">
+                        {% for record in recent_attendance %}
+                        <div class="list-group-item px-0 py-2">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <strong>{{ record.date|date:"M d" }}</strong>
+                                    <br><small class="text-muted">{{ record.date|date:"l" }}</small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-{% if record.status == 'present' %}success{% elif record.status == 'absent' %}danger{% else %}warning{% endif %}">
+                                        {{ record.get_status_display }}
+                                    </span>
+                                    {% if record.total_work_hours %}
+                                    <br><small class="text-muted">{{ record.total_work_hours|floatformat:1 }}h</small>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted text-center">No recent records</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card attendance-card">
+                <div class="card-header bg-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-bolt text-warning"></i> Quick Actions
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'attendance:list' %}" class="btn btn-outline-primary btn-sm">
+                            <i class="fas fa-list"></i> View History
+                        </a>
+                        <a href="{% url 'attendance:regularize' %}" class="btn btn-outline-warning btn-sm">
+                            <i class="fas fa-edit"></i> Regularize
+                        </a>
+                        <a href="{% url 'attendance:overtime_request' %}" class="btn btn-outline-info btn-sm">
+                            <i class="fas fa-plus-circle"></i> Overtime
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Loading Modal -->
+<div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h6 id="loadingText">Processing...</h6>
+                <small class="text-muted">Please wait</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+class AttendanceTracker {
+    constructor() {
+        this.currentPosition = null;
+        this.attendanceData = null;
+        this.loadingModal = null;
+        this.init();
+    }
+
+    init() {
+        this.loadingModal = new bootstrap.Modal(document.getElementById('loadingModal'));
+        this.updateTime();
+        this.getCurrentLocation();
+        this.loadAttendanceStatus();
+        
+        // Set intervals
+        setInterval(() => this.updateTime(), 1000);
+        setInterval(() => this.getCurrentLocation(), 300000); // 5 minutes
+        setInterval(() => this.loadAttendanceStatus(), 60000); // 1 minute
+    }
+
+    updateTime() {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('en-US', { 
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        document.getElementById('currentTime').textContent = timeString;
+    }
+
+    getCurrentLocation() {
+        if (navigator.geolocation) {
+            const options = {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 300000
+            };
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    this.currentPosition = position;
+                    this.reverseGeocode(position.coords.latitude, position.coords.longitude);
+                    
+                    const accuracy = position.coords.accuracy;
+                    document.getElementById('locationAccuracy').textContent = 
+                        `Accuracy: ±${Math.round(accuracy)}m`;
+                },
+                (error) => {
+                    console.error('Geolocation error:', error);
+                    this.updateLocationDisplay('Location unavailable');
+                    document.getElementById('locationAccuracy').textContent = 'Accuracy: Unknown';
+                },
+                options
+            );
+        } else {
+            this.updateLocationDisplay('Geolocation not supported');
+        }
+    }
+
+    reverseGeocode(lat, lng) {
+        const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}&localityLanguage=en`;
+        
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                let address = 'Unknown Location';
+                if (data.locality && data.countryName) {
+                    address = `${data.locality}, ${data.countryName}`;
+                } else if (data.city && data.countryName) {
+                    address = `${data.city}, ${data.countryName}`;
+                } else if (data.countryName) {
+                    address = data.countryName;
+                }
+                this.updateLocationDisplay(address);
+            })
+            .catch(error => {
+                console.error('Geocoding error:', error);
+                this.updateLocationDisplay(`Lat: ${lat.toFixed(4)}, Lng: ${lng.toFixed(4)}`);
+            });
+    }
+
+    updateLocationDisplay(address) {
+        document.getElementById('currentLocation').textContent = address;
+    }
+
+    async loadAttendanceStatus() {
+        try {
+            const response = await fetch('{% url "attendance:status_api" %}');
+            const data = await response.json();
+            
+            if (data.success !== false) {
+                this.attendanceData = data;
+                this.updateAttendanceDisplay(data);
+                this.updateActionButtons(data);
+            }
+        } catch (error) {
+            console.error('Error loading attendance status:', error);
+        }
+    }
+
+    updateAttendanceDisplay(data) {
+        // Update status indicator
+        const statusIndicator = document.querySelector('.status-indicator');
+        const statusText = document.getElementById('statusText');
+        
+        if (data.check_in_time && !data.check_out_time) {
+            statusIndicator.className = 'status-indicator status-present';
+            statusText.textContent = 'Checked In';
+        } else if (data.check_out_time) {
+            statusIndicator.className = 'status-indicator status-present';
+            statusText.textContent = 'Completed';
+        } else {
+            statusIndicator.className = 'status-indicator status-absent';
+            statusText.textContent = 'Not Marked';
+        }
+
+        // Update time displays
+        document.getElementById('checkInTime').textContent = data.check_in_time || '--:--';
+        document.getElementById('checkOutTime').textContent = data.check_out_time || '--:--';
+        document.getElementById('workHours').textContent = `${data.work_hours || 0}h`;
+        document.getElementById('breakTime').textContent = `${data.break_minutes || 0} min`;
+
+        // Update locations
+        document.getElementById('checkInLocation').textContent = 
+            data.check_in_location ? data.check_in_location.split('(')[0].trim() : 'Not marked';
+        document.getElementById('checkOutLocation').textContent = 
+            data.check_out_location ? data.check_out_location.split('(')[0].trim() : 'Not marked';
+    }
+
+    updateActionButtons(data) {
+        const buttonsContainer = document.getElementById('actionButtons');
+        const completedMessage = document.getElementById('completedMessage');
+        
+        buttonsContainer.innerHTML = '';
+        
+        if (data.can_check_in) {
+            buttonsContainer.innerHTML += `
+                <button class="btn btn-success action-btn pulse" onclick="attendanceTracker.markAttendance('check_in')">
+                    <i class="fas fa-sign-in-alt"></i> Check In
+                </button>
+            `;
+        }
+        
+        if (data.can_check_out) {
+            buttonsContainer.innerHTML += `
+                <button class="btn btn-danger action-btn" onclick="attendanceTracker.markAttendance('check_out')">
+                    <i class="fas fa-sign-out-alt"></i> Check Out
+                </button>
+            `;
+        }
+        
+        if (data.can_start_break) {
+            buttonsContainer.innerHTML += `
+                <button class="btn btn-warning action-btn" onclick="attendanceTracker.markAttendance('break_start')">
+                    <i class="fas fa-pause"></i> Start Break
+                </button>
+            `;
+        }
+        
+        if (data.can_end_break) {
+            buttonsContainer.innerHTML += `
+                <button class="btn btn-info action-btn pulse" onclick="attendanceTracker.markAttendance('break_end')">
+                    <i class="fas fa-play"></i> End Break
+                </button>
+            `;
+        }
+        
+        if (data.check_out_time) {
+            completedMessage.style.display = 'block';
+        } else {
+            completedMessage.style.display = 'none';
+        }
+    }
+
+    async markAttendance(action) {
+        if (!this.currentPosition) {
+            this.showLoading('Getting location...');
+            
+            try {
+                const position = await this.getLocationPromise();
+                this.currentPosition = position;
+                this.hideLoading();
+            } catch (error) {
+                this.hideLoading();
+                if (!confirm('Location access failed. Continue without location?')) {
+                    return;
+                }
+            }
+        }
+
+        this.showLoading('Marking attendance...');
+
+        const data = {
+            action: action,
+            latitude: this.currentPosition?.coords.latitude,
+            longitude: this.currentPosition?.coords.longitude,
+            address: document.getElementById('currentLocation').textContent
+        };
+
+        try {
+            const response = await fetch('{% url "attendance:mark_api" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value
+                },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            this.hideLoading();
+
+            if (result.success) {
+                this.showSuccess(result.message);
+                this.loadAttendanceStatus();
+            } else {
+                this.showError(result.error);
+            }
+        } catch (error) {
+            this.hideLoading();
+            this.showError('Network error occurred');
+            console.error('Error:', error);
+        }
+    }
+
+    getLocationPromise() {
+        return new Promise((resolve, reject) => {
+            navigator.geolocation.getCurrentPosition(resolve, reject, {
+                enableHighAccuracy: true,
+                timeout: 10000,
+                maximumAge: 60000
+            });
+        });
+    }
+
+    showLoading(text) {
+        document.getElementById('loadingText').textContent = text;
+        this.loadingModal.show();
+    }
+
+    hideLoading() {
+        this.loadingModal.hide();
+    }
+
+    showSuccess(message) {
+        // You can implement a toast notification here
+        alert(message);
+    }
+
+    showError(message) {
+        alert('Error: ' + message);
+    }
+}
+
+// Initialize attendance tracker
+let attendanceTracker;
+document.addEventListener('DOMContentLoaded', function() {
+    attendanceTracker = new AttendanceTracker();
+});
+
+// Global functions for backward compatibility
+function refreshLocation() {
+    attendanceTracker.getCurrentLocation();
+}
+</script>
+
+<!-- CSRF Token for AJAX requests -->
+<input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+{% endblock %}

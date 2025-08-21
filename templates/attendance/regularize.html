@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+
+{% block title %}Regularize Attendance - HRMS{% endblock %}
+
+{% block page_title %}Regularize Attendance{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Request Form -->
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-edit"></i> Request Attendance Regularization
+                </h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Select Date</label>
+                                <select name="attendance_date" class="form-select" required>
+                                    <option value="">Choose attendance date...</option>
+                                    {% for record in attendance_records %}
+                                    <option value="{{ record.date|date:'Y-m-d' }}">
+                                        {{ record.date|date:"M d, Y" }} - {{ record.get_status_display }}
+                                        {% if record.check_in_time %}(In: {{ record.check_in_time|time:"H:i" }}){% endif %}
+                                        {% if record.check_out_time %}(Out: {{ record.check_out_time|time:"H:i" }}){% endif %}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Request Type</label>
+                                <select name="request_type" class="form-select" required>
+                                    <option value="">Select type...</option>
+                                    <option value="missing_checkin">Missing Check-in</option>
+                                    <option value="missing_checkout">Missing Check-out</option>
+                                    <option value="wrong_timing">Wrong Timing</option>
+                                    <option value="system_error">System Error</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Requested Check-in Time</label>
+                                <input type="time" name="requested_check_in" class="form-control">
+                                <small class="form-text text-muted">Leave blank if not applicable</small>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Requested Check-out Time</label>
+                                <input type="time" name="requested_check_out" class="form-control">
+                                <small class="form-text text-muted">Leave blank if not applicable</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Reason for Regularization</label>
+                        <textarea name="reason" class="form-control" rows="4" required 
+                                  placeholder="Please provide a detailed explanation for the regularization request..."></textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'attendance:list' %}" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Back to Attendance
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-paper-plane"></i> Submit Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pending Requests -->
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-clock"></i> Pending Requests
+                </h6>
+            </div>
+            <div class="card-body">
+                {% if pending_requests %}
+                    {% for request in pending_requests %}
+                    <div class="border rounded p-3 mb-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <strong>{{ request.attendance_record.date|date:"M d, Y" }}</strong>
+                            <span class="badge bg-warning">{{ request.get_status_display }}</span>
+                        </div>
+                        <p class="mb-1"><strong>Type:</strong> {{ request.get_request_type_display }}</p>
+                        {% if request.requested_check_in %}
+                        <p class="mb-1"><strong>Requested In:</strong> {{ request.requested_check_in|time:"H:i" }}</p>
+                        {% endif %}
+                        {% if request.requested_check_out %}
+                        <p class="mb-1"><strong>Requested Out:</strong> {{ request.requested_check_out|time:"H:i" }}</p>
+                        {% endif %}
+                        <p class="mb-1"><strong>Reason:</strong></p>
+                        <p class="text-muted small">{{ request.reason|truncatewords:15 }}</p>
+                        <small class="text-muted">Submitted: {{ request.created_at|date:"M d, H:i" }}</small>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center py-3">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <p class="text-muted mb-0">No pending requests</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        
+        <!-- Guidelines -->
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Guidelines
+                </h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <small>Requests can be made for the last 7 days</small>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <small>Provide detailed reason for approval</small>
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <small>Manager approval required</small>
+                    </li>
+                    <li class="mb-0">
+                        <i class="fas fa-check text-success me-2"></i>
+                        <small>Processing time: 1-2 business days</small>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
